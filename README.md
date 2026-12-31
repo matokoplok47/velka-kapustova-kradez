@@ -51,6 +51,8 @@ Otvor stránku a daj **Zdieľať → Pridať na plochu**. Hra sa potom spúšťa
 - **Kapustové impérium:** záhony pri starkinom dome, vlastné recepty, predajcovia v štyroch mestách
 - **Starkin dom:** z ruiny na sídlo s garážou a skrýšou
 - **Schopnosti:** sila, šoférovanie, výrečnosť a výdrž na slivovicu rastú tým, čo robíš
+- **Vlastné autá:** autobazár, Golf, čip, výfuk a lakovňa v Automege nad KYSZDROJOM
+- **Oblečenie, účesy a brady:** najprv sa v tom vidíš, až potom platíš, kúpené je doma v šatníku
 - **Lúpeže:** plánujú sa pri stole v starkinom dome
 - **Vojna dedín:** deväť štvrtí v Krásne, Čadci a KNM
 - **Preteky** u Jančiho Turba pri štadióne, **kolky** v kolkárni, **oko** v Lapeku
@@ -91,6 +93,7 @@ Vypnúť sa to dá v Ovládaní.
 | `js/skody.js`, `pocasie.js`, `rezim.js`, `ohlas.js`, `radio.js` | škody, počasie, denný režim, klebety, rádio a dabing |
 | `js/postup.js`, `dvor.js` | zápisník, schopnosti, dom, impérium, dvor so zvieratami |
 | `js/minihry.js`, `foto.js`, `pribeh.js` | kolky, oko, preteky, album, lúpeže, vojna, konce, odznaky |
+| `js/obleky.js`, `garaz.js`, `obchody.js` | oblečenie a kabínka, vlastné autá a tuning, Tesco, KYSZDROJ, Automega |
 | `js/mesta.js` | podniky, miestni a misie v Čadci a KNM |
 | `js/screen.js` | veľkosť plochy a hra naležato |
 | `js/main.js` | slučka hry, hráč, kamera, ovládanie |
