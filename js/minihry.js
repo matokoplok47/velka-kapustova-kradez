@@ -8,11 +8,12 @@ import { inEl } from './screen.js';
 import { sfx } from './audio.js';
 const $ = i => document.getElementById(i), X = G.x, PI = Math.PI; let cv, c, cur = null, ptr = { x: 0, y: 0, d: false, tap: false };
 const F = (s, w = 700) => `${w} ${s}px "Barlow Condensed","Arial Narrow",sans-serif`;
+export const hraOpen = g => open(g), hraClose = () => close(), hraCtx = () => c;
 function open(g) { cur = g; G.lock = true; G.shop = 'hra'; document.exitPointerLock?.(); $('hra').className = 'on'; ptr.tap = false; }
 function close() { cur = null; G.lock = false; G.shop = null; $('hra').className = ''; G.save(); G.relock(); }
 export function initMini() { cv = $('hraC'); c = cv.getContext('2d'); const P = e => { const q = inEl(cv, e); ptr.x = q[0] * 960; ptr.y = q[1] * 540; }; cv.addEventListener('pointerdown', e => { e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch { } P(e); ptr.d = true; ptr.tap = true; cur?.down?.(ptr.x, ptr.y); }); cv.addEventListener('pointermove', e => { P(e); if (ptr.d) cur?.move?.(ptr.x, ptr.y); }); const up = e => { if (!ptr.d) return; ptr.d = false; cur?.up?.(ptr.x, ptr.y); }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up); $('hraX').onclick = () => cur?.quit?.() !== false && close(); }
-const btn = (x, y, w, t, col, f, off) => { c.globalAlpha = off ? .4 : 1; c.fillStyle = col; c.beginPath(); c.roundRect(x, y, w, 62, 10); c.fill(); c.fillStyle = '#1b1410'; c.font = F(27, 800); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(t, x + w / 2, y + 32); c.globalAlpha = 1; if (!off && ptr.tap && ptr.x > x && ptr.x < x + w && ptr.y > y && ptr.y < y + 62) { ptr.tap = false; sfx('blip'); f(); return true; } };
-const txt = (t, x, y, s = 24, col = '#fff3d9', al = 'left', w = 700) => { c.fillStyle = col; c.font = F(s, w); c.textAlign = al; c.textBaseline = 'middle'; c.fillText(t, x, y); };
+export const btn = (x, y, w, t, col, f, off) => { c.globalAlpha = off ? .4 : 1; c.fillStyle = col; c.beginPath(); c.roundRect(x, y, w, 62, 10); c.fill(); c.fillStyle = '#1b1410'; c.font = F(27, 800); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(t, x + w / 2, y + 32); c.globalAlpha = 1; if (!off && ptr.tap && ptr.x > x && ptr.x < x + w && ptr.y > y && ptr.y < y + 62) { ptr.tap = false; sfx('blip'); f(); return true; } };
+export const txt = (t, x, y, s = 24, col = '#fff3d9', al = 'left', w = 700) => { c.fillStyle = col; c.font = F(s, w); c.textAlign = al; c.textBaseline = 'middle'; c.fillText(t, x, y); };
 const wrap = (t, x, y, w, l) => { let s = ''; for (const q of t.split(' ')) { if (c.measureText(s + q).width > w) { c.fillText(s, x, y); y += l; s = ''; } s += q + ' '; } c.fillText(s, x, y); };
 export function stepMini(dt) { if (!cur) return; cur.step(dt); ptr.tap = false; }
 

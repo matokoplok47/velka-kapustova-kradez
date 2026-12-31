@@ -91,6 +91,7 @@ Vypnúť sa to dá v Ovládaní.
 | `js/skody.js`, `pocasie.js`, `rezim.js`, `ohlas.js`, `radio.js` | škody, počasie, denný režim, klebety, rádio a dabing |
 | `js/postup.js`, `dvor.js` | zápisník, schopnosti, dom, impérium, dvor so zvieratami |
 | `js/minihry.js`, `foto.js`, `pribeh.js` | kolky, oko, preteky, album, lúpeže, vojna, konce, odznaky |
+| `js/mesta.js` | podniky, miestni a misie v Čadci a KNM |
 | `js/screen.js` | veľkosť plochy a hra naležato |
 | `js/main.js` | slučka hry, hráč, kamera, ovládanie |
 | `js/ui.js`, `feedback.js`, `audio.js` | HUD, nastavenia, nápady, zvuk |

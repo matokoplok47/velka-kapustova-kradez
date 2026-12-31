@@ -40,7 +40,7 @@ G.hookBuild = () => {
   k = 'komad'; shell(k, ['#8a9094', '#7f868a', '#868c90'], '#c9d2d6', '#1f5fa8', '#6b7378'); const li = [p('box', '#59636b', [24, .2, .2], [0, 3.9, 0]), p('box', '#e8b21e', [4.4, 4, 3], [9.6, 2, 0]), p('box', '#ff7a1a', [.1, 2.2, 1.8], [7.38, 1.9, 0], { g: 2 }), p('cyl', '#8a9298', [.9, 3, .9], [9.6, 5, 0])]; for (let i = 0; i < 8; i++) { const x = -10.5 + i * 2.2; li.push(p('box', '#33373b', [.05, 1.3, .05], [x, 3.2, 0]), p('box', '#33373b', [1.2, .06, .06], [x, 2.55, 0])); if (i % 3) li.push(p('box', '#aeb8bd', [.7, .7, .06], [x, 2.1, 0], { g: -1 }), p('box', '#59636b', [.4, .4, .08], [x, 2.1, 0])); } put(k, li, 0, -5, 0, 0, 0); { const [X, Z] = inRoom(k, 9.6, -5); solid([], X, Z, 0, 2.2, 1.5, 4, 0, { noPhys: 1 }); }
   for (let i = 0; i < 3; i++) put(k, [p('box', '#1f5fa8', [2, .9, 1.4], [0, .45, 0]), ...[0, 1, 2, 3, 4, 5].map(q => p('box', '#aeb8bd', [.7, .06, .6], [(q % 2 - .5) * .8, .95 + (q >> 1) * .08, 0], { r: [0, q, 0], g: -1 }))], -8 + i * 4.4, -1.6, 1, .7, 1.1);
   put(k, [p('cyl', '#2f7fd0', [2.6, .03, 1.9], [0, .03, 0], { r: [0, .4, 0] }), p('cyl', '#2f7fd0', [1.1, .03, .8], [1.4, .03, .7]), p('cyl', '#2f7fd0', [.4, .03, .4], [-1.6, .03, -.6])], 4.5, 3.6, 0, 0, 0); wallSign(k, 'DNÍ BEZ ÚRAZU: 0', 4, 1, 0, 4.6, -9.82, 0, '#f0b429', '#15181a', 'rekord: 1'); wallSign(k, 'HISTORICKÝ FĽAK', 1.6, .45, 6.4, 1.2, 5.4, PI, '#fff', '#1f3f66', 'nestúpať, chránené');
-  G.build2 && G.build2({ put, shell, okno, wallSign, stol, spot });
+  { const o = { put, shell, okno, wallSign, stol, spot }; G.build2?.(o); G.builds?.forEach(f => f(o)); }
 };
 const lights = []; export function initRooms() { for (let i = 0; i < 2; i++) { const l = new THREE.PointLight(0xffffff, 0, 34, 1.3); G.scene.add(l); lights.push(l); } }
 let busy = 0;
