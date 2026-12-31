@@ -1,1 +1,92 @@
-# velka-kapustova-kradez
+# Veľká kapustová krádež
+
+Ironická 3D hra v štýle GTA z Kysúc. Vrátil si sa z fabriky v Nemecku, máš 40 €, dedkovu valašku a hlad. Kapustnica je zakázaná, prasatá sú osedlané a primátor má nový plagát.
+
+![Farma v štýle pohľadnice](img/uvod.jpg)
+
+Beží v prehliadači na počítači, tablete aj mobile. Nič sa neinštaluje ani neprekladá.
+
+## Spustenie
+
+Hra je statická stránka s ES modulmi, preto potrebuje obyčajný webový server (dvojklik na `index.html` nestačí):
+
+```bash
+npx serve .
+# alebo
+python3 -m http.server 8000
+```
+
+Three.js a cannon-es sa načítajú z jsDelivr, takže treba internet.
+
+### GitHub Pages
+
+V repozitári je pripravený workflow `.github/workflows/pages.yml`. Stačí raz zapnúť **Settings → Pages → Source: GitHub Actions**. Na bezplatnom účte musí byť repozitár verejný.
+
+### Na mobile
+
+Otvor stránku a daj **Zdieľať → Pridať na plochu**. Hra sa potom spúšťa na celú obrazovku.
+
+## Ovládanie
+
+| | Počítač | Dotyk |
+|---|---|---|
+| Pohyb | WASD, Shift beh | ľavý palec, kdekoľvek vľavo |
+| Kamera | myš | ťahanie vpravo, otáča sa aj sama |
+| Úder, zbraň | ľavé tlačidlo, 1 až 6 | veľké červené tlačidlo, Zbraň |
+| Hod valaškou | pravé tlačidlo alebo Q | Hod |
+| Vojsť, pokecať, nasadnúť | E, F | žlté tlačidlo |
+| Auto | W a S | PLYN a BRZDA |
+| Taška, mapa, pauza | I, M, Esc | Taška, ťuk na minimapu, II |
+| Štýl grafiky | T | Pauza → Štýl |
+| Nápad alebo bug | N | Nápad |
+
+## Štýly grafiky
+
+Hlavný štýl je **Pohľadnica 1972**. Ostatné sa zapínajú samy:
+
+| Štýl | Kedy |
+|---|---|
+| Svadba na VHS | misia uja Laca, svadba na námestí, po slivovici |
+| Budovateľský plagát | Akcia Z, šichta v KOMADe, primátorove plagáty |
+| Prvá PlayStation | Hra roku 1998, UFO nad dolinou |
+| Modrotlač | Babkina zástera, smrť |
+| Podmaľba na skle | po kapustnici |
+| Komiks | derby, finále, zápas, zlodej |
+| Vážna dráma | medveď Vendelín, kamión, 4 a viac klobás hanby |
+| Večerníček | každý deň o 18:45 |
+| Maketa z pivnice | hore na rozhľadni |
+
+Vypnúť sa to dá v Ovládaní.
+
+## Kde čo je
+
+| Súbor | Obsah |
+|---|---|
+| `js/layout.js` | mapa: cesty, rieky, polohy a natočenie budov |
+| `js/world.js` | terén, budovy, mestá, stromy, voda, obloha |
+| `js/styles.js` | grafické štýly a kedy sa prepínajú |
+| `js/core.js` | stavebnica modelov, shadery, častice, zničiteľné veci |
+| `js/actors.js` | ľudia, zvieratá, vozidlá |
+| `js/missions.js`, `quests.js`, `specials.js` | misie, postavy, udalosti |
+| `js/places.js`, `krasno.js` | interiéry, obchody, zápas, pohreby |
+| `js/extra.js` | povesť, valaška, taška, automaty, šichta |
+| `js/main.js` | slučka hry, hráč, kamera, ovládanie |
+| `js/ui.js`, `feedback.js`, `audio.js` | HUD, nastavenia, nápady, zvuk |
+
+## Testy
+
+```bash
+npm install
+npx playwright install chromium
+npm test            # prejde všetky misie, dobrou cestou
+npm run test:zla    # to isté, zlou cestou
+npm run test:blik   # zmeria preblikávanie plôch
+```
+
+## Nápady a bugy
+
+V hre je tlačidlo **Nápad / Bug**. Uloží text aj s miestom na mape a vie ho poslať sem ako issue.
+
+## Poznámka
+
+Hra je paródia. Postavy, dialógy a udalosti sú vymyslené. Mapy a budovy sú vlastné zjednodušené modely inšpirované skutočnými miestami.

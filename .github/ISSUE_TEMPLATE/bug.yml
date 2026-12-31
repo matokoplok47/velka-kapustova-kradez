@@ -1,0 +1,11 @@
+name: Bug
+description: Niečo nefunguje alebo bliká
+labels: [bug]
+body:
+  - type: textarea
+    id: co
+    attributes: { label: Čo sa stalo, placeholder: "Čo si robil a čo hra spravila" }
+    validations: { required: true }
+  - type: textarea
+    id: udaje
+    attributes: { label: Údaje z hry, placeholder: "Vlož text z tlačidla Skopírovať všetko" }

@@ -1,0 +1,11 @@
+name: Nápad
+description: Čo by v hre nemalo chýbať
+labels: [enhancement]
+body:
+  - type: textarea
+    id: napad
+    attributes: { label: Nápad, placeholder: "Postava, misia, miesto, vtip..." }
+    validations: { required: true }
+  - type: input
+    id: kde
+    attributes: { label: Kde na mape, placeholder: "Krásno, pri Lapeku" }
