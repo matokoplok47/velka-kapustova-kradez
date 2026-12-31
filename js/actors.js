@@ -1,6 +1,7 @@
 // Postavy, zvery a dopravné prostriedky
 import { THREE, V3, G, p, mesh, collide, near, inside, breakDestr, hurtDestr, puff, part, emit, clamp, lerp, angDiff, dist2, rr, R, pick } from './core.js';
 import { hAt, groundAt, slopeAt, fell, chop, WATER, ROADS, onRoad } from './world.js';
+import { walkAt } from './cesty.js';
 const PI = Math.PI;
 
 /* ---------- Ľudia ---------- */
@@ -73,7 +74,7 @@ export class Actor {
     else if (this.state == 'dance' && this.t < 0) { this.state = 'idle'; this.t = 1; }
     if (this.state == 'down') { this.vy -= 18 * dt; const g = groundAt(this.x, this.z, this.y + .6); this.y += this.vy * dt; if (this.y <= g) { this.y = g; this.vy = Math.abs(this.vy) > 4 ? -this.vy * .35 : 0; this.vx *= .55; this.vz *= .55; this.spin *= .5; } this.x += this.vx * dt; this.z += this.vz * dt; collide(this, this.r, 1.4); this.rig.g.rotation.x = lerp(this.rig.g.rotation.x, -PI / 2, Math.min(1, dt * 8)); this.h += this.spin * dt; if (!this.beast) animHuman(this.rig, dt, { air: 1 }); if (this.t < 0) { if (this.dead && !this.once && !this.tough) { emit('died', this); this.state = 'gone'; this.t = 80; this.dead = false; this.rig.g.visible = false; this.rig.g.rotation.x = 0; this.x = this.z = -9000; this.bubT = 0; if (this.tmpAI) { this.tmpAI = false; this.ai = this.oldAI || null; } return; } if (this.dead && this.once) { puff(this.x, this.y + .5, this.z, 14, 0xffffff, 2, 1.2); this.remove(); return; } this.dead = false; if (this.hp <= 0) this.hp = this.max; this.state = this.beast || this.scared ? 'flee' : 'idle'; this.t = this.scared ? 9 : 4; this.scared = false; this.rig.g.rotation.x = 0; this.vx = this.vz = 0; } }
     else { const s = this.want * (this.beast ? 1 : 1), nx = Math.sin(this.h) * s, nz = Math.cos(this.h) * s, k = Math.min(1, dt * 8); this.vx = lerp(this.vx, nx, k); this.vz = lerp(this.vz, nz, k); this.x += this.vx * dt; this.z += this.vz * dt; collide(this, this.r, 1.4); const g = groundAt(this.x, this.z, this.y + .8); this.y = this.y > g + .1 ? Math.max(g, this.y - 9 * dt) : g; if (hAt(this.x, this.z) < WATER - .5) { this.x += (this.home.x - this.x) * dt * .5; } this.speed = Math.hypot(this.vx, this.vz); this.rig.g.rotation.x = 0; if (vis) this.beast ? animBeast(this.rig, dt, this.speed, this.state) : animHuman(this.rig, dt, { speed: this.speed, state: this.state, aim: this.aim, atk: this.atk > 0 ? this.atk -= dt * 2.2 : 0 }); }
-    this.rig.g.position.set(this.x, this.y + (this.state == 'down' ? .25 : 0), this.z); this.rig.g.rotation.y = this.h;
+    if (vis) this.wy = lerp(this.wy || 0, walkAt(this.x, this.z) ? .1 : 0, Math.min(1, dt * 14)); this.rig.g.position.set(this.x, this.y + (this.wy || 0) + (this.state == 'down' ? .25 : 0), this.z); this.rig.g.rotation.y = this.h;
   }
   remove() { G.scene.remove(this.rig.g); this.alive = false; const i = G.actors.indexOf(this); if (i >= 0) G.actors.splice(i, 1); }
 }

@@ -1,6 +1,6 @@
 {
   "name": "velka-kapustova-kradez",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "private": true,
   "description": "Ironická 3D open-world hra z Kysúc",
   "scripts": { "start": "npx serve .", "test": "node tests/misie.js", "test:zla": "ZLA=1 node tests/misie.js", "test:blik": "node tests/blikanie.js 5" },

@@ -4,6 +4,7 @@ import { hAt, groundAt, mainX, STOPS } from './world.js';
 import { at, fr } from './layout.js';
 import { Actor, Vehicle } from './actors.js';
 import { sfx, talk } from './audio.js';
+import { inEl } from './screen.js';
 import { chase } from './missions.js';
 import { SPOTS, setRoom } from './places.js';
 const $ = i => document.getElementById(i), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
@@ -80,7 +81,7 @@ export function initExtra() {
 /* ---------- šichta: vešanie bránok na linku ---------- */
 const STORY = ['Vidíš ten fľak na zemi? Dvadsať rokov dozadu sa tu maľovalo. Jožo kopol do plechovky. Riaditeľ povedal, že to je umenie, a odvtedy to obchádzame.', 'Raz tu Milan zavesil na linku vlastnú bundu. Vyšla krásna. Modrá, tvrdá, nosí ju doteraz.', 'Poznám chlapa, čo tu robil 40 rokov. Potom išiel do dôchodku a doma si zavesil manželku na vešiak. Zo zvyku.', 'Keď som začínal, linka išla rukou. Jeden točil a traja mu nadávali. Dnes už len nadávame.', 'V deväťdesiatom ôsmom nám do haly vošla srna. Mala lepšiu dochádzku než druhá zmena.', 'Tá pec, tá má 200 stupňov. Minulý rok sme v nej piekli hus. Farba RAL 5010, ale mäkká bola.', 'Kávovar? Ten pamätá Husáka. Tá káva v ňom tiež.'];
 let cv, cx, J, down = null; G.jobNext = () => J?.h.filter(h => !h.it && h.x > 60 && h.x < 835).sort((a, b) => b.x - a.x)[0]?.k;
-function initJob() { cv = $('jobC'); cx = cv.getContext('2d'); const pos = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 960, (e.clientY - r.top) / r.height * 540]; };
+function initJob() { cv = $('jobC'); cx = cv.getContext('2d'); const pos = e => { const q = inEl(cv, e); return [q[0] * 960, q[1] * 540]; };
   cv.addEventListener('pointerdown', e => { e.preventDefault(); if (!J) return; try { cv.setPointerCapture(e.pointerId); } catch { } const [x, y] = pos(e); if (J.stuck > 0) { J.stuck--; sfx('metal'); if (!J.stuck) { G.toast('Linka ide!'); } return; } if (J.pal > 0 && x < 560 && y > 170 && y < 372) { J.pal -= 1.6; sfx('blip'); return; } for (let i = 0; i < 3; i++) if (Math.abs(x - (190 + i * 290)) < 125 && y > 385) { down = { k: i, x, y }; sfx('blip'); } });
   cv.addEventListener('pointermove', e => { if (down) [down.x, down.y] = pos(e); }); const up = () => { if (!down || !J) return; const d = down; down = null; let b = null, bd = 95; for (const h of J.h) { const q = Math.hypot(h.x - d.x, 170 - d.y); if (!h.it && h.x < 835 && q < bd) { bd = q; b = h; } } if (b) hang(b, d.k); }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', () => down = null); }
 const hang = (h, k) => { if (h.k == k) { h.it = 1; J.ok++; sfx('metal'); } else { J.miss++; J.fl = .5; sfx('no'); } };
