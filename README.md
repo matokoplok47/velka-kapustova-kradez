@@ -20,7 +20,9 @@ Three.js a cannon-es sa načítajú z jsDelivr, takže treba internet.
 
 ### GitHub Pages
 
-V repozitári je pripravený workflow `.github/workflows/pages.yml`. Stačí raz zapnúť **Settings → Pages → Source: GitHub Actions**. Na bezplatnom účte musí byť repozitár verejný.
+Hra beží na https://matokoplok47.github.io/velka-kapustova-kradez/
+
+Nastavenie: **Settings → Pages → Deploy from a branch**, vetva `main`, priečinok `/ (root)`. Každá zmena vo vetve `main` sa potom zverejní sama.
 
 ### Na mobile
 
