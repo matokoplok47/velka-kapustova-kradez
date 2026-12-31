@@ -39,8 +39,23 @@ Otvor stránku a daj **Zdieľať → Pridať na plochu**. Hra sa potom spúšťa
 | Vojsť, pokecať, nasadnúť | E, F | žlté tlačidlo |
 | Auto | W a S | PLYN a BRZDA |
 | Taška, mapa, pauza | I, M, Esc | Taška, ťuk na minimapu, II |
-| Štýl grafiky | T | Pauza → Štýl |
+| Zápisník (impérium, dom, vojna, odznaky) | Z | Taška → Zápisník |
+| Fotoaparát | B | Taška → Foto |
+| Rádio v aute | R | ťuk na názov auta dole |
+| Zväčšiť, naležato | Celá obrazovka v pauze | tlačidlo so štyrmi rohmi pri mapke |
+| Štýl grafiky | Pauza → Štýl | Pauza → Štýl |
 | Nápad alebo bug | N | Nápad |
+
+## Čo sa dá robiť okrem misií
+
+- **Kapustové impérium:** záhony pri starkinom dome, vlastné recepty, predajcovia v štyroch mestách
+- **Starkin dom:** z ruiny na sídlo s garážou a skrýšou
+- **Schopnosti:** sila, šoférovanie, výrečnosť a výdrž na slivovicu rastú tým, čo robíš
+- **Lúpeže:** plánujú sa pri stole v starkinom dome
+- **Vojna dedín:** deväť štvrtí v Krásne, Čadci a KNM
+- **Preteky** u Jančiho Turba pri štadióne, **kolky** v kolkárni, **oko** v Lapeku
+- **Album pohľadníc, odznaky, tajomstvá a štyri konce**
+- Počasie s blatom a povodňou, ľudia s denným režimom, Rádio Kysuce a viditeľné škody na autách aj domoch
 
 ## Štýly grafiky
 
@@ -72,6 +87,11 @@ Vypnúť sa to dá v Ovládaní.
 | `js/missions.js`, `quests.js`, `specials.js` | misie, postavy, udalosti |
 | `js/places.js`, `krasno.js` | interiéry, obchody, zápas, pohreby |
 | `js/extra.js` | povesť, valaška, taška, automaty, šichta |
+| `js/cesty.js`, `lots.js` | chodníky, parcely |
+| `js/skody.js`, `pocasie.js`, `rezim.js`, `ohlas.js`, `radio.js` | škody, počasie, denný režim, klebety, rádio a dabing |
+| `js/postup.js`, `dvor.js` | zápisník, schopnosti, dom, impérium, dvor so zvieratami |
+| `js/minihry.js`, `foto.js`, `pribeh.js` | kolky, oko, preteky, album, lúpeže, vojna, konce, odznaky |
+| `js/screen.js` | veľkosť plochy a hra naležato |
 | `js/main.js` | slučka hry, hráč, kamera, ovládanie |
 | `js/ui.js`, `feedback.js`, `audio.js` | HUD, nastavenia, nápady, zvuk |
 
@@ -82,6 +102,7 @@ npm install
 npx playwright install chromium
 npm test            # prejde všetky misie, dobrou cestou
 npm run test:zla    # to isté, zlou cestou
+npm run test:systemy # dom, impérium, počasie, preteky, lúpeže, vojna...
 npm run test:blik   # zmeria preblikávanie plôch
 ```
 

@@ -5,7 +5,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 export { THREE, CANNON };
 
 export const V3 = THREE.Vector3;
-export const G = { actors: [], vehicles: [], destr: [], pickups: [], projectiles: [], dyn: [], time: 9, paused: true, on: {} };
+export const G = { actors: [], vehicles: [], destr: [], pickups: [], projectiles: [], dyn: [], sys: [], x: { day: 0 }, time: 9, paused: true, on: {} };
 export const U = {
   uTime: { value: 0 }, uNight: { value: 0 }, uPlayer: { value: new V3() },
   uSun: { value: new V3(.5, .6, .3) }, uSunCol: { value: new THREE.Color(1, .95, .85) }
