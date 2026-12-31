@@ -2,7 +2,7 @@
 import { G, clamp, lerp, pick } from './core.js';
 import { sfx } from './audio.js';
 import { kabinka } from './places.js';
-const $ = i => document.getElementById(i), X = G.x, TOP = { stripes: 0, logo: 0, tie: 0 };
+const $ = i => document.getElementById(i), X = G.x, TOP = { stripes: 0, logo: 0, tie: 0, pas: 0 };
 export const SLOT = { top: 'Vršok', vest: 'Vesta', pants: 'Nohavice', hat: 'Hlava', acc: 'Doplnky', set: 'Súpravy', strih: 'Strih', farba: 'Farba vlasov', brada: 'Brada' };
 // id: [miesto, názov, cena, popis, vzhľad]
 export const KAT = {

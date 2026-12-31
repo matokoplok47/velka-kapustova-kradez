@@ -1,8 +1,7 @@
 // Interiéry, dvere, kolóny kvôli D3 a navigácia po cestách
-import { THREE, V3, G, p, mesh, clamp, dist2, angDiff, rr, R, pick, puff } from './core.js';
-import { hAt, groundAt, solid, mkSign, ROADS, mainX, posterMat, d3x } from './world.js';
-import { at, HZ, fr, FR } from './layout.js';
-import { Vehicle } from './actors.js';
+import { THREE, V3, G, p, mesh, dist2 } from './core.js';
+import { hAt, groundAt, solid, mkSign, ROADS, posterMat, d3x } from './world.js';
+import { fr, FR } from './layout.js';
 import { sfx } from './audio.js';
 const RX = 2000, PI = Math.PI;
 export const ROOMS = {
@@ -44,22 +43,11 @@ const lights = []; export function initRooms() { for (let i = 0; i < 2; i++) { c
 export const kabinka = v => { if (!G.room) return; lights.forEach(l => { l.i0 ??= l.intensity; if (v) { l.intensity = Math.min(l.i0, 5); l.color.set('#eef2ff'); } else { l.intensity = l.i0; l.color.set(G.room.c); } }); if (!v) lights.forEach(l => l.i0 = undefined); };
 let busy = 0;
 const fade = f => { if (busy) return; busy = 1; const e = document.getElementById('fade'); e.className = 'on'; G.lock = true; setTimeout(() => { f(); setTimeout(() => { e.className = ''; busy = 0; G.lock = false; }, 160); }, 260); };
-export function setRoom(k) { const P = G.player, r = k && ROOMS[k]; if (r) { G.room = r; P.x = r.x; P.z = r.z + r.d / 2 - 3.4; P.y = 0; P.h = PI; G.cam.yaw = PI; G.cam.pitch = .12; lights.forEach((l, i) => { l.color.set(r.c); l.intensity = r.h * (k == 'kostol' ? 2.6 : k == 'mens' ? 5 : 3.6); l.position.set(r.x, r.h - .7, r.z + (i ? -1 : 1) * r.d * .25); }); } else { const o = G.room; G.room = null; lights.forEach(l => l.intensity = 0); if (o) { const [x, z, h] = o.out; P.x = x + Math.sin(h) * 1.2; P.z = z + Math.cos(h) * 1.2; P.y = hAt(P.x, P.z); P.h = G.cam.yaw = h; } } P.vx = P.vz = P.vy = 0; }
+export function setRoom(k) { const P = G.player, r = k && ROOMS[k]; if (r) { G.room = r; P.x = r.x; P.z = r.z + r.d / 2 - 3.4; P.y = 0; P.h = PI; G.cam.yaw = PI; G.cam.pitch = .12; lights.forEach((l, i) => { l.color.set(r.c); l.intensity = r.h * (k == 'kostol' ? 2.6 : k == 'mens' ? 5 : k == 'moda' ? 1.7 : k == 'okres' ? 1.9 : 3.6); l.position.set(r.x, r.h - .7, r.z + (i ? -1 : 1) * r.d * .25); }); } else { const o = G.room; G.room = null; lights.forEach(l => l.intensity = 0); if (o) { const [x, z, h] = o.out; P.x = x + Math.sin(h) * 1.2; P.z = z + Math.cos(h) * 1.2; P.y = hAt(P.x, P.z); P.h = G.cam.yaw = h; } } P.vx = P.vz = P.vy = 0; }
 export const go = k => { sfx('thud', undefined, undefined, .5); fade(() => setRoom(k)); };
 export function door() { const P = G.player; if (G.room) { const r = G.room; if (Math.hypot(P.x - r.x, P.z - (r.z + r.d / 2)) < 2) return r.up ? [r.upT || 'Hore schodmi', () => go(r.up)] : ['Von', () => go(null)]; } else for (const k in ROOMS) { const r = ROOMS[k]; if (r.up) continue; if (Math.hypot(P.x - r.out[0], P.z - r.out[1]) < 3.2) return ['Vojsť: ' + r.n, () => go(k)]; } }
 export function where(m) { // cieľ v interiéri sa vonku zobrazí pri dverách
   if (m.x > 500) { const r = Object.values(ROOMS).find(q => q.i == Math.round(m.z / 80)); if (G.room == r) return m; if (G.room) return { x: G.room.x, z: G.room.z + G.room.d / 2 }; return { x: r.out[0], z: r.out[1] }; } if (G.room) return { x: G.room.x, z: G.room.z + G.room.d / 2 }; return m;
-}
-/* ---------- kolóny: ráno a podvečer stojí celá I/11 ---------- */
-export const jamOn = () => (G.time > 6 && G.time < 8.6) || (G.time > 15.4 && G.time < 18.2) || G.forceJam;
-const RANT = ['Od Oškerdy stojím od utorka!', 'Diaľnica bude, hovorili. V 2010.', 'Už som tu založil rodinu.', 'Mám rezeň, vydržím.', 'V Žiline ma čakajú. Od rána.', 'Choď cez trávu, ogar!', 'Vypol som motor aj nádej.', 'Volám do rádia, nech zahrajú niečo smutné.'];
-const L = []; let jt = 0;
-const slot = (z, d) => { const x = mainX(z), a = Math.atan2(mainX(z + 1) - mainX(z - 1), 2); return [x - Math.cos(a) * 1.9 * d, z + Math.sin(a) * 1.9 * d, a + (d > 0 ? 0 : PI)]; };
-function jamAI(v, dt, dp) { const d = v.dir, tz = v.z + d * 7, [tx] = slot(tz, d), a = angDiff(v.h, Math.atan2(tx - v.x, tz - v.z)); v.ctl.s = clamp(a * 2.2, -1, 1); let ahead = 99; for (const o of L) if (o != v && o.dir == d) { const k = (o.z - v.z) * d; if (k > 0 && k < ahead) ahead = k; } const P = G.player, k = (P.z - v.z) * d; if (k > 0 && k < 7 && Math.abs(P.x - v.x) < 1.9) ahead = Math.min(ahead, k); const sp = !jamOn() ? 9 : ahead < 6.6 ? 0 : Math.sin(G.now * .45 + v.z * .02) > .1 ? 2.2 : 0; v.ctl.t = v.sp < sp ? .7 : v.sp > sp + .6 ? -.6 : 0; v.ctl.b = sp == 0 ? 1 : 0; if (dp < 22 && R() < dt * .03) { v.bub = pick(RANT); v.bubT = 4; } if (dp < 40 && R() < dt * .05) sfx('horn', v.x, v.z, .7); if (v.bubT > 0) v.bubT -= dt; }
-export function stepJam(dt) {
-  jt -= dt; if (jt > 0) return; jt = .3; const P = G.player; for (let i = L.length - 1; i >= 0; i--) { const v = L[i]; if (!v.alive || v.ai != jamAI || Math.abs(v.z - P.z) > 135 || Math.abs(v.x - P.x) > 170) { L.splice(i, 1); if (v.alive && v.ai == jamAI) v.remove(); } }
-  if (G.room || !jamOn() || Math.abs(P.x - mainX(P.z)) > 125) return; if (!G.jamSaid) { G.jamSaid = 1; G.toast('Kolóna na I/11 kvôli D3. Choď cez trávu.'); }
-  const max = G.touch ? 16 : 26; for (let n = 0; n < 14 && L.length < max; n++) { const d = R() < .5 ? 1 : -1, near = L.length < max * .6 ? 14 : 80, z = P.z + (R() < .5 ? 1 : -1) * rr(near, 118); if (Math.abs(z) > HZ - 30 || Math.abs(z - P.z) < 12) continue; const [x, Z, h] = slot(z, d); if (G.vehicles.some(o => Math.hypot(o.x - x, o.z - Z) < 6.8) || dist2(P, { x, z: Z }) < 12) continue; const v = new Vehicle(R() < .14 ? 'kamion' : 'stodvacina', x, Z, h); v.dir = d; v.ai = jamAI; v.jam = 1; if (!G.touch || L.length < 6) v.putDriver({ hat: pick(['', 'siltovka', 'usianka']), shirt: pick(['#3d6ea5', '#8a4a3a', '#5b6b3a']) }); L.push(v); }
 }
 /* ---------- navigácia: najkratšia cesta po reálnej cestnej sieti ---------- */
 let N; function graph() { N = []; for (const k in ROADS) { let q = null; for (const a of ROADS[k].pts) { const n = { x: a.x, z: a.z, k, e: [] }; if (q) { const d = dist2(q, n); q.e.push([n, d]); n.e.push([q, d]); } N.push(n); q = n; } } for (const a of N) for (const b of N) if (a.k < b.k) { const d = dist2(a, b); if (d < 9) { a.e.push([b, d]); b.e.push([a, d]); } } }

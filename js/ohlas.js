@@ -13,6 +13,7 @@ const T = {
   auto: [['Už aj autá tu lietajú. Bez diaľnice!'], ['Pri mieste $ zhorelo vozidlo. Majiteľ tvrdí, že predtým bolo na tom horšie.']],
   plot: [['Mne niekto prešiel cez plot. Už tretíkrát.'], ['Združenie majiteľov plotov žiada zvýšenú ochranu. Pri mieste $ padol ďalší.']],
   misia: [['Vraj si pomohol. Alebo nepomohol. Tak či tak sa o tom hovorí.'], ['Dobrá správa: $ je vybavené. Kto to spravil, vie celá dolina, len úrad nie.']],
+  semafor: [['Na moste cez Bystricu je vraj semafor. Náš prvý. Alebo druhý.', 'Stál som na červenej tak dlho, že mi vyšla STK.'], ['Na moste cez Bystricu mešká semafor. Vodiči založili spolok a volia predsedu.', 'Niekto pri mieste $ prešiel na červenú. Semafor sa cíti prehliadaný.']],
   povoden: [['Mám v pivnici pstruha. Teda, prenajímam mu ju.'], ['Kysuca sa vyliala z brehov. Vodohospodári odporúčajú vyššiu pivnicu.']],
   blato: [['Zase tam niekto uviazol v poli. Traktor má žatvu.'], ['Pri mieste $ zapadlo v blate auto. Vodič nadával po kysucky, blato nerozumelo.']],
   preteky: [['V noci tu jazdili jak v telke!'], ['Nelegálne preteky pri mieste $ skončili víťazstvom kohosi v klobúku.']], lupez: [['Počul si o tej lúpeži? Vraj partia od Imra.'], ['Smelá lúpež pri mieste $! Páchatelia zanechali lístok „Vrátime sa po zvyšok“.']],
@@ -20,7 +21,7 @@ const T = {
 };
 export const gossip = () => { const L = X.log.filter(q => (X.day || 0) - q.d < 3 && T[q.k]); if (!L.length) return ''; const q = pick(L.slice(-5)); return pick(T[q.k][0]).replace('$', q.m); };
 export const news = () => { const q = X.log.find(q => !q.r && T[q.k]); if (!q) return ''; q.r = 1; return pick(T[q.k][1]).replace('$', q.m); };
-G.gossip = gossip;
+export const newsKey = () => { const q = X.log.find(q => !q.r && T[q.k]); if (!q) return 'nic'; q.r = 1; return q.k; }; G.gossip = gossip;
 on('ko', a => { if (!a.beast && a.killer === G.player || (!a.beast && a.prov)) G.log('bitka', a.x, a.z); }); on('crime', c => { if (c.a && !c.a.beast && c.w > .4) G.log('bitka', c.a.x, c.a.z); }); on('vehDead', v => { if (!v.rig) G.log('auto', v.x, v.z); }); on('broken', d => { if (d.o.name == 'plot') G.log('plot', d.x, d.z); });
 let po, so, t = 0, d0 = -1; export function initOhlas() {
   const S = (x, z, ry) => { const g = new THREE.Group(); g.add(mesh([p('box', '#6b4c2f', [.14, 2.4, .14], [-.8, 1.2, 0]), p('box', '#6b4c2f', [.14, 2.4, .14], [.8, 1.2, 0]), p('box', '#e6d6ae', [1.9, 1.9, .08], [0, 1.75, 0])])); const a = mkSign('HĽADÁ SA', 1.7, .5, '#e6d6ae', '#7a1f14', 'odmena: polka prasaťa'); a.position.set(0, 2.35, .06); g.add(a); g.add(mesh([p('sph', '#e8b48c', [.5, .62, .1], [0, 1.62, .06]), p('box', '#1d1a17', [.95, .07, .1], [0, 1.92, .07]), p('box', '#1d1a17', [.55, .26, .1], [0, 2.05, .07]), p('box', '#4b3526', [.32, .07, .1], [0, 1.52, .11])])); g.position.set(x, hAt(x, z), z); g.rotation.y = ry; g.visible = false; G.scene.add(g); return g; };

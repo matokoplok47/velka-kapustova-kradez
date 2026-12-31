@@ -51,13 +51,14 @@ Otvor stránku a daj **Zdieľať → Pridať na plochu**. Hra sa potom spúšťa
 - **Kapustové impérium:** záhony pri starkinom dome, vlastné recepty, predajcovia v štyroch mestách
 - **Starkin dom:** z ruiny na sídlo s garážou a skrýšou
 - **Schopnosti:** sila, šoférovanie, výrečnosť a výdrž na slivovicu rastú tým, čo robíš
-- **Vlastné autá:** autobazár, Golf, čip, výfuk a lakovňa v Automege nad KYSZDROJOM
-- **Oblečenie, účesy a brady:** najprv sa v tom vidíš, až potom platíš, kúpené je doma v šatníku
+- **Vlastné autá:** autobazár v Čadci, Golf, čip, výfuk a lakovňa v Automege nad KYSZDROJOM
+- **Oblečenie, účesy a brady:** v každom meste iné (KNM moderne, Čadca po starom), najprv sa v tom vidíš, až potom platíš, kúpené je doma v šatníku
 - **Lúpeže:** plánujú sa pri stole v starkinom dome
 - **Vojna dedín:** deväť štvrtí v Krásne, Čadci a KNM
 - **Preteky** u Jančiho Turba pri štadióne, **kolky** v kolkárni, **oko** v Lapeku
 - **Album pohľadníc, odznaky, tajomstvá a štyri konce**
 - Počasie s blatom a povodňou, ľudia s denným režimom, Rádio Kysuce a viditeľné škody na autách aj domoch
+- **Rádio Kysuce:** nahraté vstupy, súťaže, v ktorých sa volajúci hádajú, reklamy, správy podľa toho, čo si vyviedol, a skutočné pesničky
 
 ## Štýly grafiky
 
@@ -94,7 +95,9 @@ Vypnúť sa to dá v Ovládaní.
 | `js/postup.js`, `dvor.js` | zápisník, schopnosti, dom, impérium, dvor so zvieratami |
 | `js/minihry.js`, `foto.js`, `pribeh.js` | kolky, oko, preteky, album, lúpeže, vojna, konce, odznaky |
 | `js/obleky.js`, `garaz.js`, `obchody.js` | oblečenie a kabínka, vlastné autá a tuning, Tesco, KYSZDROJ, Automega |
-| `js/mesta.js` | podniky, miestni a misie v Čadci a KNM |
+| `js/mesta.js`, `moda.js`, `okres.js` | podniky, miestni a misie v Čadci a KNM, obchody s oblečením, okresný úrad |
+| `js/doprava.js` | hustota premávky podľa hodín, semafor na moste cez Bystricu |
+| `js/vysielanie.js`, `radio/` | program rádia a nahrávky |
 | `js/screen.js` | veľkosť plochy a hra naležato |
 | `js/main.js` | slučka hry, hráč, kamera, ovládanie |
 | `js/ui.js`, `feedback.js`, `audio.js` | HUD, nastavenia, nápady, zvuk |
@@ -117,3 +120,9 @@ V hre je tlačidlo **Nápad / Bug**. Uloží text aj s miestom na mape a vie ho 
 ## Poznámka
 
 Hra je paródia. Postavy, dialógy a udalosti sú vymyslené. Mapy a budovy sú vlastné zjednodušené modely inšpirované skutočnými miestami.
+
+## Hudba a hlasy
+
+- Pesničky *Honky-Tonk Villain, Syntheticity, Thugs, Clowns, Now or Never, Surreptitious, Reign of Anarchy* a *Home*: hudba [Tanner Helland](https://github.com/tannerhelland/free-music), licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Skladby sú skrátené, prevedené do mono a stíšené.
+- *Golf trojka (čip mix), Kapustová polka* a *Kolóna na Oškerde* vznikli pre túto hru.
+- Hlasy v rádiu sú vygenerované syntézou [Piper](https://github.com/OHF-Voice/piper1-gpl), modely *lili* (sk) a *jirka* (cs), dáta CC0.
