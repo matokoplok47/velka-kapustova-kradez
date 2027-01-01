@@ -38,6 +38,6 @@ let tk = 0, nt = -1; export function stepRezim(dt) {
     if (!o.path) continue; let q = o.path[o.pi]; if (!q) { arrive(o); continue; } const dp = dist2(a, P);
     if (dp > 118) { const step = 1.5 * .7 * 4; let d = Math.hypot(q.x - a.x, q.z - a.z); if (d < step) o.pi++; else { a.x += (q.x - a.x) / d * step; a.z += (q.z - a.z) / d * step; a.y = hAt(a.x, a.z); } }
     else { if (Math.hypot(q.x - a.x, q.z - a.z) < 2.2) o.pi++; if (a.state == 'idle') a.state = 'cesta'; o.st = Math.hypot(a.x - (o.lx || 0), a.z - (o.lz || 0)) < .25 ? (o.st || 0) + 1 : 0; o.lx = a.x; o.lz = a.z; if (o.st > 7) { o.st = 0; o.pi++; } }
-    a.trasa = o.path[o.pi]; if (o.pi >= o.path.length) { arrive(o); continue; } if (dp < 13 && !(a.bubT > 0) && R() < .07) a.say(pick(LINE[G.wet > .4 && G.wx != 'jasno' && R() < .4 ? 'prsi' : o.bar == w ? 'krcma' : w] || LINE.domov), 3.5); }
+    a.trasa = o.path[o.pi]; if (o.pi >= o.path.length) { arrive(o); continue; } if (dp < 13 && !(a.bubT > 0) && R() < .07) a.say(R() < .07 && G.nieale ? pick(G.nieale) : pick(LINE[G.wet > .4 && G.wx != 'jasno' && R() < .4 ? 'prsi' : o.bar == w ? 'krcma' : w] || LINE.domov), 3.5); }
 }
 export const kto = k => OB.filter(o => o.w == k).map(o => o.n);

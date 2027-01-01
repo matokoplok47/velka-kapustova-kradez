@@ -128,12 +128,12 @@ export function initCast() { G.cast = {}; for (const k in CAST) { const c = CAST
 export function startTalk(a) { if (G.run) return; const T = a.talk || [['Pozdraviť slušne', 1, pick(['Aj teba Pán Boh živ!', 'No servus, šuhaj.', 'Dobré vychovanie, to sa cení.'])], ['Urobiť si srandu', -1, pick(['Vtipný ako okresný úrad.', 'Počkaj, keď ťa chytím!', 'Choď sa smiať do Čadce.'])]], hi = a.hi || pick(['No čo, ogar?', 'Ty si Filoménin vnuk, však?', 'Dneska nič nemám. Zajtra možno.']); G.run = new Run({ id: 'talk', n: '', job: true, talk: true, *run(M) { const i = yield* M.ask(a.id, hi, [...T, ['Odísť', 0]]); const q = T[i]; if (!q) return; if (q[4]) q[4](); yield* M.say([[a.id, q[2]]]); if (q[3]) G.addContact(q[3]); } }); }
 export const runJob = d => { if (!G.run) G.run = new Run(d); };
 export const openMissions = () => MISSIONS.filter(m => !G.done[m.id] && (m.need || []).every(q => G.done[q]) && (!m.if || m.if()));
-export function startMission(m) { if (G.run) return; if (G.ev) stopEvent(); G.run = new Run(m); G.big(m.n, 'nová misia', 2.6); sfx('pick'); }
+export function startMission(m) { if (G.run) return; G.predMisiou?.(m); if (G.ev) stopEvent(); G.run = new Run(m); G.big(m.n, 'nová misia', 2.6); sfx('pick'); }
 const stopEvent = m => { if (G.ev) { G.ev.end(); G.ev = null; G.evT = rr(70, 130); if (m) G.toast(m); } };
 export function abortMission(why) { if (G.run) { const r = G.run; r.end(); G.run = null; G.cook = null; G.lock = false; G.boss = null; G.blackout = false; G.big('MISIA V KÝBLI', why, 4, 'bad'); sfx('fail'); } stopEvent(); }
 G.evT = 55;
 export function stepMissions(dt) {
-  if (G.run) { const m = G.run.d, r = G.run.step(dt); if (r?.fail) { abortMission(r.fail); } else if (r?.ok) { G.run.end(); G.run = null; if (!m.job) { G.done[m.id] = 1; G.log?.('misia', undefined, undefined, m.n); G.xp?.('vyr', 4); G.money(m.cash); G.big('MISIA SPLNENÁ', `+${m.cash} €  ·  rešpekt v krčme stúpa`, 4.5); sfx('win'); G.save(); } } }
+  if (G.run) { const m = G.run.d, r = G.run.step(dt); if (r?.fail) { abortMission(r.fail); } else if (r?.ok) { G.run.end(); G.run = null; if (!m.job) { G.done[m.id] = 1; G.log?.('misia', undefined, undefined, m.n); G.xp?.('vyr', 4); G.money(m.cash); G.big(m.replay ? 'EŠTE RAZ A LEPŠIE' : 'MISIA SPLNENÁ', `+${m.cash} €  ·  rešpekt v krčme stúpa`, 4.5); sfx('win'); G.save(); } } }
   else if (!G.ev && G.wanted < 1 && !G.room) { G.evT -= dt; if (G.evT < 0) { let e; const L = EVENTS.filter(e => e.id != G.lastEv && (e.any || e.id == 'zemiaky' || (dist2(G.player, { x: at('cen')[0], z: at('cen')[1] }) < 330))); e = pick(L); triggerEvent(e); } }
   if (G.ev) { const e = G.ev.d, r = G.ev.step(dt); if (r?.fail) stopEvent(`${e.n}: nestihol si.`); else if (r?.ok) { stopEvent(); G.money(e.cash); G.kar(3, true); G.toast(`${e.n}: vybavené, +${e.cash} €`); sfx('win'); } }
 }
