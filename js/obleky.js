@@ -3,7 +3,7 @@ import { G, clamp, lerp, pick } from './core.js';
 import { sfx } from './audio.js';
 import { kabinka } from './places.js';
 const $ = i => document.getElementById(i), X = G.x, TOP = { stripes: 0, logo: 0, tie: 0, pas: 0 };
-export const SLOT = { top: 'Vršok', vest: 'Vesta', pants: 'Nohavice', hat: 'Hlava', acc: 'Doplnky', set: 'Súpravy', strih: 'Strih', farba: 'Farba vlasov', brada: 'Brada' };
+export const SLOT = { top: 'Vršok', vest: 'Vesta', pants: 'Nohavice', boots: 'Obuv', hat: 'Hlava', acc: 'Doplnky', set: 'Súpravy', strih: 'Strih', farba: 'Farba vlasov', brada: 'Brada' };
 // id: [miesto, názov, cena, popis, vzhľad]
 export const KAT = {
   p_kos: ['top', 'Oranžová košeľa z Nemecka', 0, 'v tej si prišiel', { ...TOP, shirt: '#c8502a', sleeve: '#c8502a' }], svadba: ['top', 'Košeľa na svadbu', 45, 'biela, nežehlivá', { ...TOP, shirt: '#f4f4f0', sleeve: '#f4f4f0' }], flanel: ['top', 'Flanelka drevorubača', 32, 'káro si domysli', { ...TOP, shirt: '#8f2f24', sleeve: '#8f2f24' }], tatran: ['top', 'Dres Tatranu', 28, 'číslo 12, lebo lavička', { ...TOP, shirt: '#1f7a4a', sleeve: '#f4f1ea', logo: '#f4f1ea' }],

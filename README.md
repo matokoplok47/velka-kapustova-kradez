@@ -49,6 +49,7 @@ Otvor stránku a daj **Zdieľať → Pridať na plochu**. Hra sa potom spúšťa
 ## Čo sa dá robiť okrem misií
 
 - **Uložené hry:** štyri miesta, kopírovanie a záloha pred každým koncom; hotové misie sa dajú hrať znova zo Zápisníka
+- **Nákupné centrá:** Zóna pod kopcom v Čadci, Obchodný dom v Krásne, Hobby Ložisko v KNM a Žilmall, každé s iným tovarom
 - **Kapustové impérium:** záhony pri starkinom dome, vlastné recepty, predajcovia v štyroch mestách
 - **Starkin dom:** z ruiny na sídlo s garážou a skrýšou
 - **Schopnosti:** sila, šoférovanie, výrečnosť a výdrž na slivovicu rastú tým, čo robíš
@@ -98,6 +99,7 @@ Vypnúť sa to dá v Ovládaní.
 | `js/obleky.js`, `garaz.js`, `obchody.js` | oblečenie a kabínka, vlastné autá a tuning, Tesco, KYSZDROJ, Automega |
 | `js/mesta.js`, `moda.js`, `okres.js` | podniky, miestni a misie v Čadci a KNM, obchody s oblečením, okresný úrad |
 | `js/cadca.js` | centrum Čadce podľa Street View, čínsky obchod |
+| `js/centra.js` | stanica v Čadci s okolím, nákupné centrá v Čadci, Krásne, KNM a Žiline |
 | `js/zdravie.js` | zdravotné stredisko v Krásne a nemocnica v Čadci |
 | `js/uvod.js`, `hry.js` | úvodná scéna, uložené hry a opakovanie misií |
 | `js/doprava.js` | hustota premávky podľa hodín, semafor na moste cez Bystricu |
