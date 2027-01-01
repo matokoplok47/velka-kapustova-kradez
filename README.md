@@ -111,6 +111,10 @@ Vypnúť sa to dá v Ovládaní.
 | `js/doprava.js` | hustota premávky podľa hodín, semafor na moste cez Bystricu |
 | `js/vysielanie.js`, `radio/` | program rádia a nahrávky |
 | `js/screen.js` | veľkosť plochy a hra naležato |
+| `js/vozovka.js` | povrch ciest: asfalt, čiary a krajnice podľa triedy cesty |
+| `js/mesto.js` | premávka v uliciach, skupinky ľudí podľa hodiny, nočná partia |
+| `js/policia.js` | svedkovia, hlásenia, pátranie a útek |
+| `js/podniky.js` | čerpacie stanice, Pohoda Burger, AGROŽEL, jazda na zvieratách |
 | `js/main.js` | slučka hry, hráč, kamera, ovládanie |
 | `js/ui.js`, `feedback.js`, `audio.js` | HUD, nastavenia, nápady, zvuk |
 

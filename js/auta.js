@@ -59,11 +59,15 @@ G.zoberKluce = v => { if (!v.opity) return false; v.opity = 0; op = null; G.kar?
 G.testOpity = () => { opity(); return op; }; G.cyklisti = cyk;
 
 /* ---------- zaparkované autá ---------- */
+export function rozmery() { // kolízia áut podľa karosérie
+  for (const k in VT) { const T = VT[k]; if (T.rig || !T.wheels || T.ride == 'bike' || T.lean) continue; let W = 0, L = 0; for (const q of T.bodyF ? T.bodyF('#fff') : T.body) { const rot = q.r[0] || q.r[1] || q.r[2], w = rot ? 0 : q.d[0]; if (w > .9) W = Math.max(W, Math.abs(q.o[0]) + w / 2); if (!rot) L = Math.max(L, Math.abs(q.o[2]) + q.d[2] / 2); } for (const w of T.wheels) W = Math.max(W, Math.abs(w[0]) + w[4] / 2); T.r = Math.round(W * 100) / 100; T.len = Math.round((L - W) * 100) / 100; }
+  VT.suvko.ter = VT.pickup.ter = 'suv';
+}
 export function initAuta() {
   const put = (x, z, h, t = pick(OSOB)) => { if (!G.vehicles.some(v => dist2(v, { x, z }) < 4.5)) new Vehicle(t, x, z, h, { keep: true }); };
-  for (const i of [0, 1, 3, 4, 7, 9, 12]) { const q = turn(334, -864, -PI / 2, -19.5 + i * 3, 23); put(...q, i % 3 ? -PI / 2 : PI / 2); } // aréna
+  for (const i of [0, 1, 3, 4, 7, 9, 12]) { const q = turn(476, -1210, -PI / 2, -19.5 + i * 3, 23); put(...q, i % 3 ? -PI / 2 : PI / 2); } // aréna
   const kraj = (n, x, z, t) => { const q = pri(n, [x, z], ROADS[n].w / 2 + 2.6); put(q[0], q[1], q[2] + PI / 2 * (R() < .5 ? 1 : -1), t); };
-  kraj('osc', 431, -1240); kraj('osc', 487, -1368, 'pickup'); kraj('osc2', 522, -1290); kraj('stara', 288, -1452, 'trabant'); kraj('stara', 316, -1300); kraj('jantova', ...K(1050, 1352)); kraj('u5', ...K(1020, 1536), 'meduza'); kraj('u7', ...K(800, 1732)); kraj('u1', ...K(905, 462), 'fabka'); kraj('kollar', ...C(534, 1040)); kraj('dobrov', ...C(840, 940), 'suvko'); kraj('kukuc', ...C(1000, 975)); kraj('bottu', ...C(300, 900), 'favorka');
+  kraj('osc', 603, -1736); kraj('osc', 682, -1915, 'pickup'); kraj('osc2', 731, -1806); kraj('stara', 403, -2033, 'trabant'); kraj('stara', 442, -1820); kraj('jantova', ...K(1050, 1352)); kraj('u5', ...K(1020, 1536), 'meduza'); kraj('u7', ...K(800, 1732)); kraj('u1', ...K(905, 462), 'fabka'); kraj('kollar', ...C(534, 1040)); kraj('dobrov', ...C(840, 940), 'suvko'); kraj('kukuc', ...C(1000, 975)); kraj('bottu', ...C(300, 900), 'favorka');
   for (let i = 0; i < (G.touch ? 4 : 6); i++) novyCyklista(i);
 }
 let ct = 0; export function stepAuta(dt) {

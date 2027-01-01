@@ -6,7 +6,7 @@ import { CAST } from './missions.js';
 import { Actor } from './actors.js';
 import { hraOpen, hraClose, hraCtx, btn, txt } from './minihry.js';
 import { sfx } from './audio.js';
-const PI = Math.PI, B = (c, s, o, e) => p('box', c, s, o, e), X = G.x, AX = 334, AZ = -864, RY = -PI / 2, W = 46, D = 30, T = (u, v) => turn(AX, AZ, RY, u, v); // u pozdĺž haly (na sever), v ku ceste SNP
+const PI = Math.PI, B = (c, s, o, e) => p('box', c, s, o, e), X = G.x, AX = 476, AZ = -1210, RY = -PI / 2, W = 46, D = 30, T = (u, v) => turn(AX, AZ, RY, u, v); // u pozdĺž haly (na sever), v ku ceste SNP
 const PARK = T(2, 24), JUH = T(-36, 4), SEV = T(40, 2);
 export const PRAZDNO_AR = [[AX, AZ, 34], [...PARK, 20], [...JUH, 20], [...SEV, 20]], DLAZBA_AR = [[...T(0, 20.6), 44, 10.5, RY], [...JUH, 20, 30, RY]];
 ROOMS.arena = { i: 27, w: 38, d: 28, h: 7, n: 'MM aréna', out: [...T(-8, D / 2 + 6.4), RY], c: '#eef6ff', id: 'arena', x: 2000, z: 27 * 80 };

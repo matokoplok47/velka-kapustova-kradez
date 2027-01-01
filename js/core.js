@@ -7,7 +7,7 @@ export { THREE, CANNON };
 export const V3 = THREE.Vector3;
 export const G = { actors: [], vehicles: [], destr: [], pickups: [], projectiles: [], dyn: [], sys: [], x: { day: 0 }, time: 9, paused: true, on: {} };
 export const U = {
-  uTime: { value: 0 }, uNight: { value: 0 }, uPlayer: { value: new V3() },
+  uTime: { value: 0 }, uMokro: { value: 0 }, uNight: { value: 0 }, uPlayer: { value: new V3() },
   uSun: { value: new V3(.5, .6, .3) }, uSunCol: { value: new THREE.Color(1, .95, .85) }
 };
 // spoločné kúsky shaderov pre grafické štýly
@@ -123,7 +123,7 @@ export function patch(mat, { wind = 0, glow = true } = {}) {
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
       varying float vGl; varying vec3 vOP; uniform float uNight,uTime; ${FLAT_H} ${GLSL_NOISE}`).replace('#include <opaque_fragment>', FLAT)
       .replace('#include <color_fragment>', `#include <color_fragment>
-      float okn=0.; if(vGl>.3&&vGl<1.05&&vOP.x<900.&&abs(diffuseColor.r-1.)+abs(diffuseColor.g-.694)+abs(diffuseColor.b-.254)<.09){ okn=1.; float de=1.-smoothstep(.05,.45,uNight); vec3 vd=normalize(vOP-cameraPosition), nn=normalize(cross(dFdx(vOP),dFdy(vOP))); float up=reflect(vd,nn).y; vec3 sk=mix(vec3(.10,.13,.10),mix(vec3(.50,.60,.66),vec3(.16,.33,.56),smoothstep(.1,.7,up)),smoothstep(-.04,.1,up+(vn(vOP.xz*.6+vOP.y*.4)-.5)*.12)); float za=step(.62,h21(floor(vOP.xz*.31)+floor(vOP.y*.33)*7.)); vec3 sklo=mix(vec3(.035,.045,.055),sk,.62); sklo=mix(sklo,vec3(.52,.49,.44),za*.45); diffuseColor.rgb=mix(diffuseColor.rgb,sklo,de*(1.-uFlat*.35)); }
+      float okn=0.; if(vGl>.3&&vGl<1.05&&vOP.x<1400.&&abs(diffuseColor.r-1.)+abs(diffuseColor.g-.694)+abs(diffuseColor.b-.254)<.09){ okn=1.; float de=1.-smoothstep(.05,.45,uNight); vec3 vd=normalize(vOP-cameraPosition), nn=normalize(cross(dFdx(vOP),dFdy(vOP))); float up=reflect(vd,nn).y; vec3 sk=mix(vec3(.10,.13,.10),mix(vec3(.50,.60,.66),vec3(.16,.33,.56),smoothstep(.1,.7,up)),smoothstep(-.04,.1,up+(vn(vOP.xz*.6+vOP.y*.4)-.5)*.12)); float za=step(.62,h21(floor(vOP.xz*.31)+floor(vOP.y*.33)*7.)); vec3 sklo=mix(vec3(.035,.045,.055),sk,.62); sklo=mix(sklo,vec3(.52,.49,.44),za*.45); diffuseColor.rgb=mix(diffuseColor.rgb,sklo,de*(1.-uFlat*.35)); }
       { vec3 fw=fwidth(vOP); float px=max(fw.x,max(fw.y,fw.z)), n1=mix(vn(vOP.xz*3.1+vOP.y*2.3),.5,smoothstep(.1,.3,px)), n2=mix(vn(vec2(vOP.x+vOP.z,vOP.y)*vec2(1.3,9.)),.5,smoothstep(.03,.1,px)); if(vGl>-.5) diffuseColor.rgb*=mix(.86+.17*n1+.09*n2,1.,uFlat); }`)
       .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
       if(vGl<-.5) roughnessFactor=.22; if(okn>.5) roughnessFactor=.16;`)
@@ -207,7 +207,9 @@ export function stepDyn(dt) {
 
 /* ---------- Ničiteľné objekty ---------- */
 // o: hp, tough (rýchlosť*hmotnosť na prerazenie), hx,hz,h
-export function addDestr(parts, x, y, z, ry, o) {
+// pôdorys viditeľných častí vo výške tela: kolízia nikdy nie je väčšia než to, čo vidíš
+export function obrys(parts) { let X = 0, Z = 0; for (const q of parts) { const [a, b, c] = q.d, rot = q.r[0] || q.r[1] || q.r[2], m = rot ? Math.max(a, b, c) : 0, h = (m || b) / 2; if (q.o[1] - h > 1.9 || q.o[1] + h < .2) continue; X = Math.max(X, Math.abs(q.o[0]) + (m || a) / 2); Z = Math.max(Z, Math.abs(q.o[2]) + (m || c) / 2); } return [X, Z]; }
+export function addDestr(parts, x, y, z, ry, o) { if (Array.isArray(parts) && o.hx) { const [X, Z] = obrys(parts); if (X > .05 && Z > .05) o = { ...o, hx: Math.min(o.hx, X + .04), hz: Math.min(o.hz, Z + .04) }; }
   const d = { parts, x, y, z, ry, o, hp: o.hp || 30, alive: true, extra: o.extra, kind: 'destr' };
   d.mesh = mesh(parts, o.mat || MAT); d.mesh.position.set(x, y, z); d.mesh.rotation.y = ry; if (o.extra) d.mesh.add(...[].concat(o.extra)); G.scene.add(d.mesh);
   d.addC = () => { d.col = o.noCol ? null : addCol({ x, z, hx: o.hx, hz: o.hz, ry, y0: y - 2, y1: y + o.h, ref: d }); }; d.addC(); G.destr.push(d); return d;

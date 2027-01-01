@@ -12,7 +12,7 @@ export function initWx() {
 }
 export function stepWx(dt) {
   const hr = dt / 42, w = WX[G.wx]; G.wxT -= hr; if (G.wxT < 0 && !G.run) { const h = G.time, n = G.wx == 'burka' ? 'dazd' : G.wx == 'dazd' ? pick(['oblacno', 'jasno', 'burka']) : pick(['jasno', 'jasno', 'jasno', 'oblacno', 'dazd', 'dazd', 'burka', 'hmla', ...(h < 9 || h > 20 ? ['hmla', 'hmla'] : [])]); G.setWx(n); }
-  const k = Math.min(1, dt * .25); S.c = lerp(S.c, w.c, k); S.r = lerp(S.r, w.r, k); S.f = lerp(S.f, w.f, k); G.wet = clamp(G.wet + (w.r > 0 ? w.r * dt / 45 : -dt / 160), 0, 1);
+  const k = Math.min(1, dt * .25); S.c = lerp(S.c, w.c, k); S.r = lerp(S.r, w.r, k); S.f = lerp(S.f, w.f, k); G.wet = clamp(G.wet + (w.r > 0 ? w.r * dt / 45 : -dt / 160), 0, 1); U.uMokro.value = G.wet;
   // povodeň: keď dlho prší, Kysuca stúpne a brehy zmiznú pod vodou
   G.flood = clamp(G.flood + (G.wet > .85 && w.r > .3 ? dt / 95 * w.r : -dt / 130), 0, 1); setWater(-1.5 + 1.55 * G.flood); if (G.flood > .6 && !G.floodSaid) { G.floodSaid = 1; G.announce('Haló, haló! Kysuca sa vyliala z koryta. Kto má pivnicu, má bazén.'); sfx('rozhlas'); G.log?.('povoden', G.player.x, G.player.z); } if (G.flood < .2) G.floodSaid = 0;
   if (S.r > .75 && (lt -= dt) < 0) { lt = rr(5, 16); flash = 1; setTimeout(() => sfx('boom', undefined, undefined, .35), rr(300, 1800)); } flash = Math.max(0, flash - dt * 3.2); rainSound(G.room ? S.r * .25 : S.r);

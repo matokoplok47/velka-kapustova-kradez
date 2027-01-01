@@ -14,8 +14,8 @@ export function dent(v, wx, wz, pow) { // wx, wz = smer od stredu auta k nárazu
   P.needsUpdate = N.needsUpdate = C.needsUpdate = true; const f = v.hp / T.hp; v.loose ||= 0;
   if ((f < .75 && v.loose < 1) || (f < .45 && v.loose < 2)) { v.loose++; const m = mesh([p('box', v.loose > 1 ? '#9aa0a4' : '#d7dbde', [v.loose > 1 ? 1.1 : 1.6, .12, v.loose > 1 ? .9 : .14], [0, 0, 0], { g: -1 })]); addDyn(m, [.7, .06, .2], { x: v.x + wx / l * L, y: v.y + .7, z: v.z + wz / l * L }, null, { x: v.vx * .4 + rr(-2, 2), y: 4, z: v.vz * .4 + rr(-2, 2) }, { life: 18 }); if (v.T.hp > 200 && f < .45) sfx('glass', v.x, v.z); }
 }
-export function fixCar(v) { v.hp = v.T.hp; v.loose = 0; if (v.orig) { v.body.geometry.dispose(); v.body.geometry = v.orig; v.orig = null; } puff(v.x, v.y + 1, v.z, 14, 0xfff0a0, 3, .5); sfx('metal', v.x, v.z); }
-export const carCost = v => Math.max(5, Math.round((1 - v.hp / v.T.hp) * 90));
+export function fixCar(v) { v.hp = v.T.hp; v.loose = 0; v.kol = null; v.mot = 0; if (v.orig) { v.body.geometry.dispose(); v.body.geometry = v.orig; v.orig = null; } puff(v.x, v.y + 1, v.z, 14, 0xfff0a0, 3, .5); sfx('metal', v.x, v.z); }
+export const carCost = v => Math.max(5, Math.round((1 - v.hp / v.T.hp) * 90 + (v.kol ? v.kol.filter(k => k >= 1).length * 18 : 0) + (v.mot || 0) * 25));
 
 /* ---------- budovy ---------- */
 const PATCH = [], ray = new THREE.Raycaster(), o3 = new V3(), d3 = new V3(), MAXP = G.mobile ? 34 : 60; X.dmg ||= [];

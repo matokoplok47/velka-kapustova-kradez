@@ -8,9 +8,9 @@ const PI = Math.PI, B = (c, s, o, e) => p('box', c, s, o, e);
 const okno = (f, ...a) => f > 1 ? win(...a).slice(0, 2) : win(...a); // vyššie poschodia bez priečky, šetrí výkon
 const nap = (q, ry, pos, ...a) => putSign(sign(...a), q[0], hAt(...q), q[1], ry, pos);
 // spevnené plochy [x, z, š, d, natočenie]: antuka a modré ihrisko pri škole, kruh pred kultúrnym domom, parkoviská
-export const DLAZBA3 = [[...K(651, 764), 22, 18, .52], [...K(611, 692), 15, 9, .85], [...K(585, 876), 17, 17, 0], [...K(605, 878), 24, 11, 0], [...K(806, 985), 18, 4, -.42], [...K(600, 1090), 10, 10, 0], [...K(742, 1243), 5, 14, 0], [...K(624, 1262), 34, 5, .53]];
+export const DLAZBA3 = [[...K(651, 764), 26, 20, .52], [...K(611, 692), 17, 11, .85], [...K(585, 876), 22, 22, 0], [...K(605, 878), 34, 15, 0], [...K(806, 985), 20, 5, -.42], [...K(600, 1090), 12, 12, 0], [...K(742, 1243), 6, 16, 0], [...K(624, 1262), 38, 6, .53]];
 // tu v skutočnosti dom nestojí (parkoviská, dvory, trávniky)
-export const PRAZDNO = [[588, 1241, 24], [950, 690, 20], [1016, 672, 20], [755, 930, 20], [723, 1352, 16], [628, 1436, 20], [878, 507, 22], [580, 1310, 16], [735, 542, 16]].map(([u, v, r]) => [...K(u, v), r / 2]);
+export const PRAZDNO = [[588, 1241, 24], [950, 690, 20], [1016, 672, 20], [755, 930, 20], [723, 1352, 16], [628, 1436, 20], [878, 507, 22], [580, 1310, 16], [735, 542, 16]].map(([u, v, r]) => [...K(u, v), r * .6]);
 // bytovka: okná z oboch strán, zvislý pás schodiska, balkóny
 function bytovka(u, v, w, d, fl, ry, c, acc, o = {}) {
   const Q = K(u, v), h = fl * 2.9 + .8, n = Math.round(w / 2.7), a = [B(c, [w, h, d], [0, h / 2, 0]), B('#6f6a62', [w + .1, .8, d + .1], [0, .4, 0]), B(o.roof || '#8a8f94', [w + .5, .35, d + .5], [0, h + .1, 0])];
@@ -47,7 +47,7 @@ function kolesoStastia() {
   let toci = 0; const [sx, sz] = [Q[0] + Math.sin(ry) * 2.6, Q[1] + Math.cos(ry) * 2.6]; SPOTS.push({ x: sx, z: sz, r: 2.4, t: 'Roztočiť koleso šťastia (2 €)', f: () => { if (toci) return; if (G.cash < 2) { G.toast('Ani na šťastie nemáš. Typické.'); return; } G.money(-2); toci = 1; const i = Math.random() * 8 | 0, z0 = kol.rotation.z % (PI * 2), ciel = PI * 2 * 5 + i / 8 * PI * 2 + (Math.random() - .5) * .5, t0 = performance.now(); let kl = 0; const krok = () => { const t = Math.min(1, (performance.now() - t0) / 4200), e = 1 - (1 - t) ** 3; kol.rotation.z = z0 + (ciel - z0) * e; const q = kol.rotation.z / (PI / 4) | 0; if (q != kl) { kl = q; sfx('pick', ...Q, .25); } if (t < 1) return requestAnimationFrame(krok); toci = 0; G.toast(VYHRY[i][2]()); sfx(i == 1 || i == 3 || i == 5 ? 'no' : 'cash'); }; requestAnimationFrame(krok); } });
 }
 function krasnoPlus() {
-  kolesoStastia(); { const S = ['#cfc6b4', '#c2b8a4', '#a3988a']; dlazdice(...K(605, 878), 24, 11, 0, S, 2, [[...K(585, 876), 8.9]]); dlazdice(...K(676, 886), 28, 14, 0, S, 2); }
+  kolesoStastia(); { const S = ['#cfc6b4', '#c2b8a4', '#a3988a']; dlazdice(...K(605, 878), 34, 15, 0, S, 2, [[...K(585, 876), 8.9]]); dlazdice(...K(676, 886), 40, 20, 0, S, 2); }
   // lavičky, lampy a záhony okolo námestia
   { const lav = [B('#8a5a35', [2.2, .12, .6], [0, .5, 0]), B('#8a5a35', [2.2, .5, .1], [0, .9, -.3]), B('#59636b', [.1, .5, .5], [-.9, .25, 0]), B('#59636b', [.1, .5, .5], [.9, .25, 0])], lam = [p('cyl', '#33383c', [.14, 4.2, .14], [0, 2.1, 0]), p('cyl', '#8fae7a', [1.3, .16, 1.3], [0, 4.3, 0]), p('cyl', '#fff3c8', [.5, .4, .5], [0, 4.05, 0], { g: 1.4 })], zah = () => [B('#a7a196', [3, .5, 1.4], [0, .2, 0]), ...Array.from({ length: 12 }, (_, i) => p('sph', ['#c8281e', '#f0d23a', '#a86ac0'][i % 3], [.34, .34, .34], [-1.2 + i % 6 * .48, .6, i > 5 ? .28 : -.28]))]; for (const [u, v, r, k] of [[600, 868.5, 0, 0], [610, 868.5, 0, 2], [627, 868.5, 0, 1], [590, 894, 0, 1], [662, 873.5, 0, 0], [672, 873.5, 0, 2], [655, 873.5, 0, 1], [699, 899, 0, 1], [699, 880, -PI / 2, 0], [699, 888, -PI / 2, 2]]) solid(k == 0 ? lav : k == 1 ? lam : zah(), ...K(u, v), r, k == 1 ? .2 : k ? 1.5 : 1.1, k == 1 ? .2 : .6, k == 1 ? 4 : .8); }
   // 1. mája: dlhý okrový blok s tehlovými pásmi, oproti nižšie bytovky
