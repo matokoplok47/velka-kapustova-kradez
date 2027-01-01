@@ -103,6 +103,8 @@ Vypnúť sa to dá v Ovládaní.
 | `js/krasnoplus.js` | bytovky, vežiaky, škôlka, ihriská a ďalšie domy v Krásne podľa satelitu |
 | `js/oscadnica.js` | tunel Horelica, Horelica po starej, Oščadnica, smerové tabule a závory na konci sveta |
 | `js/arena.js` | MM aréna s okolím a hokejové minihry |
+| `js/vysky.js` | skutočný reliéf Kysúc, lesy, názvy vrchov a osád |
+| `js/znacky.js` | dopravné značky, názvy ulíc, priechody, zvodidlá, chaty v osadách, vrcholy |
 | `js/auta.js` | druhy áut, zaparkované autá, cyklisti, opitý vodič |
 | `js/zdravie.js` | zdravotné stredisko v Krásne a nemocnica v Čadci |
 | `js/uvod.js`, `hry.js` | úvodná scéna, uložené hry a opakovanie misií |
@@ -134,5 +136,7 @@ Hra je paródia. Postavy, dialógy a udalosti sú vymyslené. Mapy a budovy sú 
 ## Hudba a hlasy
 
 - Pesničky *Honky-Tonk Villain, Syntheticity, Thugs, Clowns, Now or Never, Surreptitious, Reign of Anarchy* a *Home*: hudba [Tanner Helland](https://github.com/tannerhelland/free-music), licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Skladby sú skrátené, prevedené do mono a stíšené.
+- Výškový model: Terrain Tiles (Mapzen, SRTM a ďalšie otvorené zdroje, AWS Open Data).
+- Lesy, názvy vrchov a osád: © prispievatelia OpenStreetMap (ODbL), zobrazenie OpenTopoMap (CC-BY-SA).
 - *Golf trojka (čip mix), Kapustová polka* a *Kolóna na Oškerde* vznikli pre túto hru.
 - **Všetky hlasy v rádiu a v úvode sú strojovo vytvorené**, nepatria skutočným ľuďom. Syntéza [Supertonic 3](https://github.com/supertone-inc/supertonic) od Supertone (váhy OpenRAIL-M), melódia hlasu upravená nástrojom WORLD.
