@@ -100,6 +100,7 @@ Vypnúť sa to dá v Ovládaní.
 | `js/mesta.js`, `moda.js`, `okres.js` | podniky, miestni a misie v Čadci a KNM, obchody s oblečením, okresný úrad |
 | `js/cadca.js` | centrum Čadce podľa Street View, čínsky obchod |
 | `js/centra.js` | stanica v Čadci s okolím, nákupné centrá v Čadci, Krásne, KNM a Žiline |
+| `js/krasnoplus.js` | bytovky, vežiaky, škôlka, ihriská a ďalšie domy v Krásne podľa satelitu |
 | `js/zdravie.js` | zdravotné stredisko v Krásne a nemocnica v Čadci |
 | `js/uvod.js`, `hry.js` | úvodná scéna, uložené hry a opakovanie misií |
 | `js/doprava.js` | hustota premávky podľa hodín, semafor na moste cez Bystricu |
