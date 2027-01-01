@@ -1,13 +1,13 @@
 // Každé mesto sa oblieka inak: KNM moderne (blízko Žiliny), Čadca poctivo a po starom
 import { G, p, R, pick } from './core.js';
 import { turn } from './world.js';
-import { C, at } from './layout.js';
+import { C, at, pri, PRAD } from './layout.js';
 import { ROOMS, inRoom } from './places.js';
 import { CAST } from './missions.js';
 import { KAT, obchod } from './obleky.js';
 const PI = Math.PI, [kx, kz] = at('knam'), T0 = { stripes: 0, logo: 0, tie: 0, pas: 0 }, dv = ([x, z], ry) => [...turn(x, z, ry, 2.4, 5.6), ry], top = (c, s, o) => ({ ...T0, shirt: c, sleeve: s, ...o });
 const R0 = (k, i, w, d, h, n, out, c) => { ROOMS[k] = { i, w, d, h, n, out, c, id: k, x: 2000, z: i * 80 }; };
-R0('moda', 18, 14, 11, 4, 'Ložisko Wear', dv([kx - 14, kz + 26], PI), '#eef4ff'); R0('retro', 19, 13, 10, 3.3, 'Textil Elegant', dv(C(717, 841), 0), '#ffdca0');
+R0('moda', 18, 14, 11, 4, 'Ložisko Wear', dv([kx - 14, kz + 26], PI), '#eef4ff'); R0('retro', 19, 13, 10, 3.3, 'Textil Elegant', dv(...(q => [[q[0], q[1]], q[2]])(pri('cstred', C(PRAD[3], 900), 10.4))), '#ffdca0');
 Object.assign(KAT, {
   kn_ove: ['top', 'Oversize mikina LOŽISKO', 69, 'zmestíš sa do nej aj s bratom', top('#d9d4ca', '#d9d4ca', { logo: '#15181b' })], kn_qr: ['top', 'Tričko s QR kódom', 39, 'odkáže na stránku, ktorá nejde', top('#f7f7f5', 0, { logo: '#0d0f11' })], kn_tec: ['top', 'Softshell z budúcnosti', 119, 'odpudzuje vodu aj babky', top('#2a3038', '#2a3038', { stripes: '#3affd0', logo: '#3affd0' })], kn_cro: ['top', 'Tričko „Skoro Žilina“', 45, '15 minút vlakom, ak ide', top('#b8a4d8', 0, { logo: '#fff' })],
   kn_puf: ['vest', 'Strieborná páperka', 89, 'vyzeráš ako alobal, ale draho', { vest: '#c3cbd2' }], kn_car: ['pants', 'Cargo nohavice', 65, 'osem vreciek, nič v nich', { pants: '#8b8f7c' }], kn_jog: ['pants', 'Joggery na sedenie', 55, 'bežal v nich len predavač', { pants: '#3a3d44' }],

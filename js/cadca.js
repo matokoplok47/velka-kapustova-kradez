@@ -1,7 +1,8 @@
 // Centrum Čadce podľa Street View (máj 2026): Námestie slobody, Palárikova, Matičné námestie, Mestský dom, tržnica, kostol a čínsky obchod
 import { G, p, mesh, rr, R, pick, addCol } from './core.js';
 import { solid, turn, hAt, putSign, sign, win, chram, hala, addCull } from './world.js';
-import { C } from './layout.js';
+import { C, pri } from './layout.js';
+import { dlazdice } from './krasnoplus.js';
 import { ROOMS, inRoom } from './places.js';
 import { CAST } from './missions.js';
 import { KAT, obchod } from './obleky.js';
@@ -30,25 +31,28 @@ const putVlajka = (x, y, z, c) => { const m = mesh([p('cyl', '#dfe3e6', [.07, 2.
 const domKultury = (X, Z) => { const V = '#7a5560', a = [B(V, [30, 7, 16], [0, 3.5, 0]), B('#6a4a55', [14, 13, 12], [6, 6.5, -2]), B('#8a8f98', [14.4, .4, 12.4], [6, 13.1, -2]), B('#4a4d52', [30.6, .6, 16.6], [0, 7.2, 0]), B('#9fc0cf', [20, 2.2, .2], [-3, 5.4, 8], { g: -1 }), B('#26313a', [20, 2.8, .2], [-3, 1.6, 8]), B('#e8ddc0', [3, 6.4, .5], [9.4, 3.4, 8.1]), B('#5f6468', [22, .3, 3], [-3, 3.5, 9.3])]; for (let i = 0; i < 11; i++) a.push(B('#e8ecee', [.14, 2.3, .3], [-13 + i * 2, 5.4, 8])); for (const x of [-12, -3, 6]) a.push(p('cyl', '#8a9298', [.24, 3.4, .24], [x, 1.7, 10.5])); const y = solid(a, X, Z, 0, 15, 8.2, 7.4, undefined, { c: V }); addCol({ x: X + 6, z: Z - 2, hx: 7, hz: 6, ry: 0, y0: y, y1: y + 13 }); putSign(sign('DOM KULTÚRY', 8, 1.1, '#5a2a3a', '#ffe2a0', 'dnes: nič. Zajtra: repríza'), X, y, Z, 0, [-4, 7.9, 8.4]); };
 
 /* ---------- postaví celé centrum (volá world.js) ---------- */
-const P0 = [ // Palárikova, severná strana, od východu Stávkovej po roh námestia: druh, farba, názov
-  ['mark', '#c87a4a', 'AMBULANCIE', 755], ['zupny', '#e6d6c0', 'GRIL VLKOLAK', 772], ['vez', '#ead9c8', 'KNIHY A PERÁ', 789], ['sec', '#c9bfa6', 'ZLATNÍCTVO', 806], ['mark', '#a8502e', 'DÚHA A BICYKLE', 823], ['sklo', '#b01e3a', 'ČÍNSKY OBCHOD', 845], ['vez', '#d9a79a', 'CUKRÁREŇ', 865], ['sec', '#b9c2b0', 'FOTO KINO', 882]];
-const ND = [['mark', '#e0a070', 'PIZZA Z PECE', 770], ['zupny', '#efe6d0', 'ŠPORT', 786.5], ['sec', '#d8d4c8', 'OPTIKA', 803], ['sec', '#a89c84', 'RESTAURÁCIA U STARÉHO', 819.5], ['arch', '#98a866', 'DOBRÁ VARECHA', 836]];
-const SD = [['vez', '#cfd8c0', 'KVETY MARGITA', 760], ['sec', '#e3b98a', 'POISŤOVŇA', 777], ['mark', '#8a9aa8', 'POŠTA', 794], ['zupny', '#d9cf9a', 'KLOBÚKY', 811]];
-const cstY = x => x < 740 ? 882 + (740 - x) * .06 : x < 830 ? 882 - (x - 740) * .2 : 864 - (x - 830) * .018; // os Palárikovej
+const P0 = [ // Palárikova, severná strana od západu po roh námestia: druh, farba, názov; medzera vedie na Matičné námestie
+  ['mark', '#c87a4a', 'AMBULANCIE', 706], ['zupny', '#e6d6c0', 'GRIL VLKOLAK', 719], ['vez', '#ead9c8', 'KNIHY A PERÁ', 732], ['sec', '#c9bfa6', 'ZLATNÍCTVO', 745], ['mark', '#a8502e', 'DÚHA A BICYKLE', 790], ['sklo', '#b01e3a', 'ČÍNSKY OBCHOD', 803], ['vez', '#d9a79a', 'CUKRÁREŇ', 816], ['sec', '#b9c2b0', 'FOTO KINO', 829], ['arch', '#d8b48a', 'HODINÁRSTVO', 842], ['mark', '#c9b79a', 'U ANJELA', 855]];
+const ND = [['mark', '#e0a070', 'PIZZA Z PECE', 785], ['zupny', '#efe6d0', 'ŠPORT', 797.5], ['sec', '#d8d4c8', 'OPTIKA', 810], ['sec', '#a89c84', 'RESTAURÁCIA U STARÉHO', 822.5], ['arch', '#98a866', 'DOBRÁ VARECHA', 835]];
+const SD = [['vez', '#cfd8c0', 'KVETY MARGITA', 782], ['sec', '#e3b98a', 'POISŤOVŇA', 795], ['mark', '#8a9aa8', 'POŠTA', 808], ['zupny', '#d9cf9a', 'KLOBÚKY', 821], ['arch', '#a9c0b0', 'NOTÁR', 834], ['sec', '#e6d6c0', 'ZVERIMEX', 847], ['vez', '#cfc7b4', 'KANCELÁRIE', 712], ['zupny', '#e3ab86', 'RYBÁR', 725]];
+const PO = 10.2, pal = (x, v) => pri('cstred', C(x, v), PO);
 export function centrumCadce() {
-  P0.forEach(([s, c, t, x], i) => { const q = C(x, cstY(x) - 37); dum(...q, 0, s, c, t, i, t[0] == 'Č' ? 'všetko od 2 €' : undefined); }); ND.forEach(([s, c, t, y], i) => dum(...C(919, y), PI / 2, s, c, t, i + 1)); SD.forEach(([s, c, t, x], i) => dum(...C(x, cstY(x) + 21), PI, s, c, t, i + 2));
-  trznica(...C(972, 800)); mestskyDom(...C(974, 893)); chram(...C(1026, 826), '#f2dfae', '#8f4530', 18, 'cibula', PI / 2, 0, 1); domKultury(...C(745, 735)); { const [x, z] = C(842, 735); hala(x, z, 24, 15, '#e8e4da', '#c8281e', 0, 'POTRAVINY TEMPO'); }
+  const rad = (L, v) => L.forEach(([s, c, t, x], i) => dum(...pal(x, v), s, c, t, i, t[0] == 'Č' ? 'všetko od 2 €' : undefined)); rad(P0, 880); rad(SD, 925); ND.forEach(([s, c, t, y], i) => dum(...pri('cmost', C(910, y), 10.6), s, c, t, i + 1));
+  trznica(...C(952, 836)); mestskyDom(...C(955, 897)); chram(...C(1010, 872), '#f2dfae', '#8f4530', 18, 'cibula', PI / 2, 0, 1); domKultury(...C(795, 778)); { const [x, z] = C(853, 796); hala(x, z, 24, 24, '#e8e4da', '#c8281e', 0, 'POTRAVINY TEMPO'); }
+  dlazdice(...C(787, 831), 41, 53, 0, ['#cbbfae', '#bdae9a', '#8f8474'], 2.6); dlazdice(...C(937, 834), 6, 30, 0, ['#c9a89a', '#bd9a8c', '#9a8a7c'], 1.5); dlazdice(...C(945, 896), 8, 22, 0, ['#c9a89a', '#bd9a8c', '#9a8a7c'], 2);
+  dlazdice(...C(769, 883), 15, 12, 0, ['#cbbfae', '#bdae9a', '#8f8474'], 2.5);
   // dlažba a mobiliár: lavičky, kvetináče, biele kužele, lampy
   const put = (L, x, z, ry = 0, o = {}) => solid(L, x, z, ry, o.hx || 0, o.hz || 0, o.h || 0), lav = [B('#3f5a44', [2.2, .1, .5], [0, .5, 0]), B('#3f5a44', [2.2, .5, .1], [0, .85, -.25]), B('#222', [.1, .5, .5], [-.9, .25, 0]), B('#222', [.1, .5, .5], [.9, .25, 0])], kv = [B('#c9c5b8', [2, .7, 1], [0, .35, 0]), p('ico', '#4e8f3c', [1.7, .8, .9], [0, .9, 0], { j: .2 }), ...[0, 1, 2, 3].map(i => p('sph', pick(['#b06ac8', '#e8483a', '#ffd23a']), [.22, .22, .22], [-.7 + i * .45, 1.3, rr(-.2, .2)]))], lampa = [p('cyl', '#33383c', [.14, 4.4, .14], [0, 2.2, 0]), p('sph', '#fff3c8', [.6, .6, .6], [0, 4.6, 0], { g: 1.6 })];
-  for (let i = 0; i < 8; i++) { const x = 752 + i * 19, q = C(x, cstY(x) - 15); put(i % 3 == 0 ? lampa : i % 3 == 1 ? lav : kv, ...q, i % 3 == 1 ? PI : 0); } for (let i = 0; i < 5; i++) { const q = C(954, 782 + i * 10); put(i % 2 ? lav : kv, ...q, i % 2 ? PI / 2 : PI / 2); } for (let i = 0; i < 9; i++) put([p('taper', '#eceae2', [.4, .8, .4], [0, .4, 0]), B('#23272d', [.34, .06, .34], [0, .55, 0])], ...C(949.5, 772 + i * 7.6)); for (let i = 0; i < 6; i++) { const q = C(712 + i * 17, 773); put(i % 2 ? kv : lav, ...q); }
-  { const [x, z] = C(762, 790); put([p('cyl', '#b9b2a2', [7, .5, 7], [0, .25, 0]), p('cyl', '#7fb4c9', [6.2, .1, 6.2], [0, .52, 0], { g: -1 }), p('cyl', '#b9b2a2', [1, 2.4, 1], [0, 1.2, 0]), p('ico', '#cfe6ea', [1.6, 1, 1.6], [0, 2.6, 0], { j: .3, g: .5 })], x, z); addCol({ x, z, r: 3.5, y0: -3, y1: hAt(x, z) + .6 }); }
-  { const [x, z] = C(905, 893); put([B('#b9b2a2', [4, .5, 4], [0, .25, 0]), B('#8d877c', [1.6, 5, 1.6], [0, 2.7, 0]), p('sph', '#8a6a3a', [1.2, 1.5, 1.2], [0, 5.9, 0], { g: -1 })], x, z, 0, { hx: 1.2, hz: 1.2, h: 5 }); }
+  for (let i = 0; i < 8; i++) { const q = C(i % 2 ? 763 : 811, 802 + (i >> 1) * 16); put(i % 3 == 0 ? lampa : i % 3 == 1 ? lav : kv, ...q, i % 2 ? PI / 2 : -PI / 2); } for (let i = 0; i < 4; i++) { const q = C(945 + i * 10, 858); put(i % 2 ? lav : kv, ...q, i % 2 ? 0 : 0); } for (let i = 0; i < 9; i++) put([p('taper', '#eceae2', [.4, .8, .4], [0, .4, 0]), B('#23272d', [.34, .06, .34], [0, .55, 0])], ...C(764 + i * 5.8, 871)); for (let i = 0; i < 4; i++) { const q = C(772 + i * 10, 866); put(i % 2 ? kv : lav, ...q); }
+  { const [x, z] = C(775, 824); put([p('cyl', '#b9b2a2', [7, .5, 7], [0, .25, 0]), p('cyl', '#7fb4c9', [6.2, .1, 6.2], [0, .52, 0], { g: -1 }), p('cyl', '#b9b2a2', [1, 2.4, 1], [0, 1.2, 0]), p('ico', '#cfe6ea', [1.6, 1, 1.6], [0, 2.6, 0], { j: .3, g: .5 })], x, z); addCol({ x, z, r: 3.5, y0: -3, y1: hAt(x, z) + .6 }); }
+  { const [x, z] = C(914, 880); put([B('#b9b2a2', [4, .5, 4], [0, .25, 0]), B('#8d877c', [1.6, 5, 1.6], [0, 2.7, 0]), p('sph', '#8a6a3a', [1.2, 1.5, 1.2], [0, 5.9, 0], { g: -1 })], x, z, 0, { hx: 1.2, hz: 1.2, h: 5 }); }
 }
 // plochy, ktoré sú vydláždené (kreslí ich splat vo world.js): stred, šírka, hĺbka
-export const DLAZBA = [[...C(757, 782), 56, 17], [...C(958, 802), 11, 34], [...C(824, 850), 92, 9], [...C(842, 760), 26, 12]];
+export const PRAZDNO_CA = [[973, 825, 9], [1000, 900, 12], [940, 760, 8]].map(([u, v, r]) => [...C(u, v), r]);
+export const DLAZBA = [[...C(787, 831), 42, 54], [...C(769, 883), 15, 12], [...C(937, 834), 6, 30], [...C(884, 800), 20, 34], [...C(945, 896), 8, 22]];
 
 /* ---------- čínsky obchod ---------- */
-const cdoor = (() => { const [x, z] = C(845, cstY(845) - 37); return [...turn(x, z, 0, 2.6, 5.7), 0]; })();
+const cdoor = (() => { const [x, z, r] = pal(803, 880); return [...turn(x, z, r, 2.6, 5.7), r]; })();
 ROOMS.cina = { i: 22, w: 15, d: 13, h: 3.6, n: 'Čínsky obchod', out: cdoor, c: '#fff6e6', id: 'cina', x: 2000, z: 22 * 80 };
 const T0 = { stripes: 0, logo: 0, tie: 0, pas: 0 };
 Object.assign(KAT, { ci_tep: ['set', 'Súprava s piatimi pásikmi', 12, 'dva pásiky navyše zadarmo', { ...T0, shirt: '#1a2a6a', sleeve: '#1a2a6a', stripes: '#ffffff', pants: '#1a2a6a', vest: 0 }], ci_dra: ['top', 'Tričko s drakom', 7, 'drak pustí farbu po druhom praní', { ...T0, shirt: '#141414', sleeve: 0, logo: '#e8b21e' }], ci_kve: ['top', 'Zástera na doma', 5, 'majú ju všetky tety od Turzovky po Oščadnicu', { ...T0, shirt: '#5a4a9a', sleeve: 0, pas: '#e88ab0' }], ci_kos: ['top', 'Tričko „KRASNO CITY“', 6, 'pod tým drobným: Made in niekde', { ...T0, shirt: '#c8d2d8', sleeve: '#b01e3a', logo: '#b01e3a' }], ci_oku: ['acc', 'Okuliare z čísla 200', 3, 'UV filter: áno (nálepka)', { glasses: 1 }], ci_kul: ['hat', 'Kulich s brmbolcom', 4, 'hreje len brmbolec', { hat: 'kulich', hatC: '#e0407a' }], ci_pap: ['pants', 'Domáce tepláky', 6, 'vydutia na kolenách sú už z výroby', { pants: '#6a6f78' }] });

@@ -65,7 +65,7 @@ G.menuUI = (t, L) => { const e = $('shop'); if (!t) { e.className = ''; G.shop =
 
 /* ---------- kontakty ---------- */
 const travel = (n, x, z, c) => ({ n, c, d: 'približne 20 minút, v kolóne viac', f: () => { G.menuUI(null); if (G.player.veh) G.api.act.veh(); setRoom(null); Object.assign(G.player, { x, z, vx: 0, vz: 0 }); G.player.y = hAt(x, z) + .1; G.time = (G.time + .35) % 24; G.toast(n); } });
-const TOWN = c => [travel('Čadca, pri Mestskom dome', ...at('cnam', 6, 0), c), travel('Krásno, 1. mája', ...at('cen', 0, 6), c), travel('KNM, Námestie slobody', ...at('knam', -14, 0), c), travel('KOMAD, vrátnica', ...fr('komad', -6.5, 16), c), travel('Žilina, námestie', ...at('zil', -28, 0), c)];
+const TOWN = c => [travel('Čadca, Matičné námestie', ...at('cnam', 6, 0), c), travel('Krásno, 1. mája', ...at('cen', 0, 6), c), travel('KNM, Námestie slobody', ...at('knam', -14, 0), c), travel('KOMAD, vrátnica', ...fr('komad', -6.5, 16), c), travel('Žilina, námestie', ...at('zil', -28, 0), c)];
 export const CONTACTS = {
   vierka: { n: 'Taxikárka Vierka', d: 'odvezie ťa hocikam, lebo pozná poľné cesty', f: () => G.menuUI('Taxi Vierka', TOWN(9)) },
   dodo: { n: 'Dodo Bager', d: 'pristaví traktor, čo sa „stratil“ na D3 (40 €)', f: () => { if (G.cash < 40) return G.toast('Dodo chce 40 € vopred'); G.money(-40); const P = G.player; new Vehicle('traktor', P.x + 5, P.z + 5, P.h); G.toast('Traktor stojí vedľa. Nič si nevidel.'); G.inventory(false); } },

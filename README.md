@@ -132,4 +132,4 @@ Hra je paródia. Postavy, dialógy a udalosti sú vymyslené. Mapy a budovy sú 
 
 - Pesničky *Honky-Tonk Villain, Syntheticity, Thugs, Clowns, Now or Never, Surreptitious, Reign of Anarchy* a *Home*: hudba [Tanner Helland](https://github.com/tannerhelland/free-music), licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Skladby sú skrátené, prevedené do mono a stíšené.
 - *Golf trojka (čip mix), Kapustová polka* a *Kolóna na Oškerde* vznikli pre túto hru.
-- Hlasy v rádiu sú vygenerované syntézou [Piper](https://github.com/OHF-Voice/piper1-gpl), modely *lili* (sk) a *jirka* (cs), dáta CC0.
+- **Všetky hlasy v rádiu a v úvode sú strojovo vytvorené**, nepatria skutočným ľuďom. Syntéza [Supertonic 3](https://github.com/supertone-inc/supertonic) od Supertone (váhy OpenRAIL-M), melódia hlasu upravená nástrojom WORLD.

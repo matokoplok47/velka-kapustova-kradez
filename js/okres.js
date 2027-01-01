@@ -6,7 +6,7 @@ import { ROOMS, inRoom } from './places.js';
 import { CAST, MISSIONS } from './missions.js';
 import { Actor } from './actors.js';
 import { sfx } from './audio.js';
-const PI = Math.PI, K = 'okres', Y1 = 3.6, Y2 = 7.2, A = (x, z) => inRoom(K, x, z), O = C(835, 945);
+const PI = Math.PI, K = 'okres', Y1 = 3.6, Y2 = 7.2, A = (x, z) => inRoom(K, x, z), O = C(812, 946);
 ROOMS[K] = { i: 17, w: 24, d: 18, h: 11, n: 'Okresný úrad Čadca', out: [...turn(O[0], O[1], PI, 0, 6.4), PI], c: '#fff0d6', id: K, x: 2000, z: 17 * 80 };
 // okienka: miesto, kde stojíš, a poschodie
 const OK = [{ x: 0, z: -6.4, y: 0, n: 'okienko č. 1, prízemie' }, { x: 1.5, z: -6.6, y: Y1, n: 'okienko č. 2, prvé poschodie' }, { x: -9.4, z: 7.2, y: Y2, n: 'okienko č. 3, druhé poschodie' }];
