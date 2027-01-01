@@ -3,13 +3,13 @@ import { G, U } from './core.js';
 import { big } from './screen.js';
 import { cur, STYLES } from './styles.js';
 const $ = i => document.getElementById(i), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
-export const VERSION = '2.7', REPO = 'matokoplok47/velka-kapustova-kradez';
+export const VERSION = '2.8', REPO = 'matokoplok47/velka-kapustova-kradez';
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { } };
 
 /* ---------- nastavenia ---------- */
-G.set = Object.assign({ sens: 1, size: 1, auto: 1, help: 1, fx: 1, dab: 1 }, load('kapusta_set', {}));
+G.set = Object.assign({ sens: 1, size: 1, auto: 1, help: 1, fx: 1, fxe: 0, dab: 1 }, load('kapusta_set', {}));
 function initSet() {
-  const S = [['sens', 'Citlivosť kamery', .4, 2.2, .1], ['size', 'Veľkosť tlačidiel', .8, 1.35, .05]], T = [['auto', 'Kamera sa otáča sama za tebou'], ['help', 'Pomoc pri mierení a úderoch'], ['fx', 'Misie môžu zmeniť štýl grafiky'], ['dab', 'Dabing v nárečí (hlas z tvojho zariadenia)']], ap = () => { document.documentElement.style.setProperty('--bs', G.set.size); save('kapusta_set', G.set); };
+  const S = [['sens', 'Citlivosť kamery', .4, 2.2, .1], ['size', 'Veľkosť tlačidiel', .8, 1.35, .05]], T = [['auto', 'Kamera sa otáča sama za tebou'], ['help', 'Pomoc pri mierení a úderoch'], ['fx', 'Štýlové misie menia grafiku'], ['fxe', 'Filtre pri udalostiach, opitosti a hľadaní'], ['dab', 'Dabing v nárečí (hlas z tvojho zariadenia)']], ap = () => { document.documentElement.style.setProperty('--bs', G.set.size); save('kapusta_set', G.set); };
   $('setL').replaceChildren(...S.map(([k, n, a, b, s]) => { const l = el('label', 'rng'), i = el('input'), o = el('b', '', Math.round(G.set[k] * 100) + ' %'); Object.assign(i, { type: 'range', min: a, max: b, step: s, value: G.set[k] }); i.oninput = () => { G.set[k] = +i.value; o.textContent = Math.round(i.value * 100) + ' %'; ap(); }; l.append(el('span', '', n), o, i); return l; }), ...T.map(([k, n]) => { const l = el('label', 'chk'), i = el('input'); i.type = 'checkbox'; i.checked = !!G.set[k]; i.onchange = () => { G.set[k] = i.checked ? 1 : 0; ap(); }; l.append(i, el('span', '', n)); return l; })); ap();
   document.querySelectorAll('.setB').forEach(b => b.onclick = () => $('set').className = 'on'); $('setX').onclick = () => $('set').className = '';
   document.querySelectorAll('.fsB').forEach(b => b.onclick = () => big());

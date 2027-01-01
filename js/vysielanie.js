@@ -109,7 +109,25 @@ export const RAD = {
   vtip13: { k: 'vtip', d: 6.9, l: [["E", "Na rázcestí v Krásne stojí chlap už hodinu s mapou. Pane, to nie je bludisko! To je len nájazd!", 0]] },
   v_razcestie: { k: 'v', d: 27.0, l: [["E", "Dopravná poradňa! Haló, kam sa potrebujete dostať?", 0], ["F", "Do Žiliny! Ale ja už tretíkrát idem okolo toho istého kebabu!", 3.58], ["E", "A kde ste odbočili?", 7.97], ["F", "No na rázcestí v Krásne! Hore, dole, potom zase hore!", 9.11], ["D", "Ogar, ty máš ísť popod ten most!", 12.34], ["B", "Ale kdeže popod! Ponad!", 14.37], ["D", "Ja tam chodím štyridsať rokov, ženská!", 16.03], ["B", "Áno! A ešte nikdy si nikam neprišiel!", 18.73], ["F", "Haló? Ja už zase vidím ten kebab!", 21.57], ["E", "Tak si ho dajte, pane. Aj tak budete večerať v Krásne!", 23.7]] },
   r18: { k: 'r', d: 10.5, l: [["G", "Jój, a kde ste kúpili tie krásne topánky?", 0], ["B", "No predsa v Čadci na námestí!", 2.23], ["G", "A koľko stáli?", 4.19], ["B", "Ony nestáli. Ony utekali, lebo bol výpredaj!", 5.29], ["R", "Centrum Čadce! Teraz ešte väčšie!", 8.34]] },
-  vtip14: { k: 'vtip', d: 8.4, l: [["E", "Pri modrej lávke máme Koleso šťastia! Jeden poslucháč vyhral bicykel. Ha ha! Ukradli mu ho, kým sa to dotočilo!", 0]] }
+  vtip14: { k: 'vtip', d: 8.4, l: [["E", "Pri modrej lávke máme Koleso šťastia! Jeden poslucháč vyhral bicykel. Ha ha! Ukradli mu ho, kým sa to dotočilo!", 0]] },
+  o0: { k: 't4', d: 6.0, l: [["T", "Tu je Rádio Oščadnica, vysielame z kuchyne. Ja som Tonka a toto za mnou je rajnica.", 0]] },
+  o1: { k: 't4', d: 5.7, l: [["T", "Počasie na Veľkej Rači: hmla. Alebo niekto zase páli lístie. Oboje je pekné!", 0]] },
+  o2: { k: 't4', d: 4.3, l: [["T", "Recept dňa. Zoberte kapustu. A už ju nedávajte z ruky!", 0]] },
+  o3: { k: 't4', d: 5.1, l: [["T", "Pozdravujem Jožka. Jožko, večera je na stole. A ty si zase v tuneli!", 0]] },
+  o4: { k: 't4', d: 4.7, l: [["T", "Lyžiarsky vlek dnes jazdí. Hore. Dole musíte sami, ako v živote.", 0]] },
+  o5: { k: 't4', d: 4.8, l: [["T", "Volal pán farár, že kto zvonil v noci. Nikto. To boli moje hrnce!", 0]] },
+  o6: { k: 't4', d: 5.5, l: [["T", "Hľadá sa páv z kaštieľa. Kričí ako moja švagriná a je rovnako nafúkaný.", 0]] },
+  o7: { k: 't4', d: 5.3, l: [["T", "Ešte jednu pesničku a idem podojiť. Keď budete počuť bučanie, to nie je porucha!", 0]] },
+  o8: { k: 't4', d: 7.3, l: [["T", "Dobrý deň, je to Oščadnica?", 0], ["D", "Nie, to je Čadca.", 1.63], ["T", "Tak prečo mi voláte?", 2.96], ["D", "Veď vy voláte mne!", 4.41], ["T", "Aha! Tak zahráme.", 5.88]] },
+  b0: { k: 't5', d: 5.7, l: [["M", "Jou, jou! Čadca Beat na vlne sto sedem! Ja som MC Kolóna a stojím tu od rána!", 0]] },
+  b1: { k: 't5', d: 4.7, l: [["M", "Dopravný servis! Po starej stojí traktor. Po novej stojí všetko. Čau!", 0]] },
+  b2: { k: 't5', d: 4.3, l: [["M", "Táto pesnička má viac basov ako Palárikova výtlkov. A to je čo povedať!", 0]] },
+  b3: { k: 't5', d: 5.1, l: [["M", "Poslucháč píše, že mu z našich basov spadol komín. Super! Pošli fotku.", 0]] },
+  b4: { k: 't5', d: 3.3, l: [["M", "Ak počúvaš v Golfe, pridaj. Ak v stodvacine, tlač!", 0]] },
+  b5: { k: 't5', d: 4.0, l: [["M", "Mama mi volala do vysielania, že mám ísť domov. Mám tridsaťštyri, mama!", 0]] },
+  b6: { k: 't5', d: 4.1, l: [["M", "Sponzor vysielania: Tunel Horelica. Jediné miesto, kde nás nechytíte!", 0]] },
+  b7: { k: 't5', d: 6.1, l: [["M", "Hovoria mi, že rap sa nedá robiť po kysucky. Šak počkaj! Kapusta, hlava, pravda, tráva!", 0]] },
+  b8: { k: 't5', d: 5.8, l: [["M", "Máme tu poslucháča! Odkiaľ voláš?", 0], ["B", "Z vedľajšej izby. Stíš to!", 2.45], ["M", "Prepáč, babka.", 4.77]] }
 };
 // Pesničky: Tanner Helland (CC BY 4.0, github.com/tannerhelland/free-music, skrátené a prevedené do mono) a vlastná tvorba
 export const HIT = {
@@ -123,5 +141,8 @@ export const HIT = {
   home: ["Home", "Tanner Helland", 90],
   golf: ["Golf trojka (čip mix)", "DJ Naftový Sen", 62.7],
   polka: ["Kapustová polka", "Heligón Boys", 77],
-  kolona: ["Kolóna na Oškerde", "Smutný Vrchár", 96]
+  kolona: ["Kolóna na Oškerde", "Smutný Vrchár", 96],
+  valcik: ["Oščadnický valčík", "Tonkina kuchynská kapela", 121],
+  rap: ["Po starej, po novej", "MC Kolóna", 84.5],
+  dnb: ["Tunel Horelica", "DJ Výjazd", 83.7]
 };

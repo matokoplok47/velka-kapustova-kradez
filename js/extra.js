@@ -1,12 +1,12 @@
 // Povesť, reakcie ľudí, valaška, inventár, kontakty, automaty a šichta v KOMADe
 import { THREE, G, clamp, dist2, rr, R, pick, puff, part, angDiff, emit, on } from './core.js';
-import { hAt, groundAt, mainX, STOPS } from './world.js';
+import { hAt, groundAt, mainX, STOPS, ROADS } from './world.js';
 import { at, fr } from './layout.js';
 import { Actor, Vehicle } from './actors.js';
 import { sfx, talk } from './audio.js';
 import { inEl } from './screen.js';
 import { chase } from './missions.js';
-import { SPOTS, setRoom } from './places.js';
+import { SPOTS, setRoom, where } from './places.js';
 const $ = i => document.getElementById(i), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
 
 /* ---------- povesť: -100 zbojník ... +100 šuhaj ---------- */
@@ -65,9 +65,12 @@ G.menuUI = (t, L) => { const e = $('shop'); if (!t) { e.className = ''; G.shop =
 
 /* ---------- kontakty ---------- */
 const travel = (n, x, z, c) => ({ n, c, d: 'približne 20 minút, v kolóne viac', f: () => { G.menuUI(null); if (G.player.veh) G.api.act.veh(); setRoom(null); Object.assign(G.player, { x, z, vx: 0, vz: 0 }); G.player.y = hAt(x, z) + .1; G.time = (G.time + .35) % 24; G.toast(n); } });
+// taxi na značku z mapy: základ a príplatok podľa vzdialenosti
+const cielT = () => G.way || (G.run || G.ev)?.marks?.[0]; const naZnacku = () => { const w0 = cielT(), w = w0 && where(w0); if (!w) return [{ n: 'Na značku na mape', d: 'ťukni do mapy a potom zavolaj znova', f: () => G.toast('Najprv si na mape označ, kam chceš ísť.') }]; const d = Math.hypot(w.x - G.player.x, w.z - G.player.z), c = 9 + Math.ceil(d / 60), i = (x, z) => { const q = ROADS, B = { d: 1e9 }; for (const n in q) { if (q[n].hill || q[n].lav) continue; for (const o of q[n].pts) { const e = Math.hypot(o.x - x, o.z - z); if (e < B.d) { B.d = e; B.x = o.x; B.z = o.z; } } } return B; }, T = B => { G.menuUI(null); if (G.player.veh) G.api.act.veh(); setRoom(null); Object.assign(G.player, { x: B.x, z: B.z, vx: 0, vz: 0, vy: 0 }); G.player.y = groundAt(B.x, B.z, 1e9) + .1; G.time = (G.time + .2 + d / 6000) % 24; };
+  return [{ n: 'Na značku na mape', c, d: `${d > 1000 ? (d / 1000).toFixed(1).replace('.', ',') + ' km' : (d | 0) + ' m'}, príplatok za poľnú cestu v cene`, f: () => { const b = i(w.x, w.z); T(b.d < 45 && !G.run ? { x: w.x, z: w.z } : b); G.toast('Vierka: „Sme tu. Kde je tu, to neviem.“'); } }, { n: 'Čierny taxík: Ďuri po troch pivách', c: 3, d: 'na značku, približne', f: () => { const a = R() * 6.3, r = 40 + R() * 130, b = i(w.x + Math.cos(a) * r, w.z + Math.sin(a) * r); T(b); G.hurtPlayer?.(8, 0, 0); G.drunk = Math.max(G.drunk, 6); G.toast(pick(['Ďuri: „Vystupuj, ideme, teda stojíme.“', 'Ďuri: „To je ono. Skoro.“', 'Ďuri trafil dve smetiaky a takmer aj cieľ.'])); } }]; };
 const TOWN = c => [travel('Čadca, Matičné námestie', ...at('cnam', 6, 0), c), travel('Krásno, 1. mája', ...at('cen', 0, 6), c), travel('KNM, Námestie slobody', ...at('knam', -14, 0), c), travel('KOMAD, vrátnica', ...fr('komad', -6.5, 16), c), travel('Žilina, námestie', ...at('zil', -28, 0), c)];
 export const CONTACTS = {
-  vierka: { n: 'Taxikárka Vierka', d: 'odvezie ťa hocikam, lebo pozná poľné cesty', f: () => G.menuUI('Taxi Vierka', TOWN(9)) },
+  vierka: { n: 'Taxikárka Vierka', d: 'odvezie ťa hocikam, lebo pozná poľné cesty', f: () => G.menuUI('Taxi Vierka', [...naZnacku(), ...TOWN(9)]) },
   dodo: { n: 'Dodo Bager', d: 'pristaví traktor, čo sa „stratil“ na D3 (40 €)', f: () => { if (G.cash < 40) return G.toast('Dodo chce 40 € vopred'); G.money(-40); const P = G.player; new Vehicle('traktor', P.x + 5, P.z + 5, P.h); G.toast('Traktor stojí vedľa. Nič si nevidel.'); G.inventory(false); } },
   kubo: { n: 'Strážnik Kubo', d: 'zabudne, čo videl (70 €)', f: () => { if (G.cash < 70) return G.toast('Kubo je drahší'); G.money(-70); G.wanted = 0; G.kar(-2); G.toast('Hanba vymazaná. Spis zjedol pes.'); } },
   fero: { n: 'Fero Automat', d: 'požičia 100 €, ak si na dne', f: () => { if (G.cash > 15) return G.toast('Fero: „Ešte máš. Najprv to prehraj.“'); G.money(100); G.kar(-3); G.toast('Fero požičal. Ruku nechce, stačí oblička.'); } }

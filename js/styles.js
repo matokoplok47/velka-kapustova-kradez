@@ -96,7 +96,8 @@ export function applyStyle(i, first) {
 }
 /* kedy sa svet na chvíľu prekreslí do iného štýlu */
 function special() {
-  const P = G.player; if (!G.set?.fx || G.menu) return; if (G.dead?.()) return 'modrotlac'; const m = G.run?.d.sty || (!G.run && G.ev?.d.sty); if (m) return m; if (G.trip > 0) return 'podmalba'; if (G.drunk > 0) return 'vhs'; if (G.room) return; if (G.wanted >= 4) return 'drama'; if (G.tower) return 'maketa'; if (G.time > 18.75 && G.time < 19.3) return 'vecernicek';
+  const P = G.player; if (G.menu) return; if (G.set?.fx && G.run?.d.sty) return G.run.d.sty; if (G.run || !G.set?.fxe) return; // udalosti, opitosť a hľadanie menia obraz len keď si to zapneš, v misii nikdy
+  if (G.dead?.()) return 'modrotlac'; const m = G.ev?.d.sty; if (m) return m; if (G.trip > 0) return 'podmalba'; if (G.drunk > 0) return 'vhs'; if (G.room) return; if (G.wanted >= 4) return 'drama'; if (G.tower) return 'maketa'; if (G.time > 18.75 && G.time < 19.3) return 'vecernicek';
 }
 let evT = 0, town = '', townT = 0; const TW = [['cen', 'Pozdrav z Krásna'], ['cnam', 'Pozdrav z Čadce'], ['knam', 'Pozdrav z KNM'], ['zil', 'Pozdrav zo Žiliny'], ['osada', 'Pozdrav z osady'], ['farma', 'Pozdrav z farmy'], ['komad', 'Pozdrav z KOMADu']];
 export function stepStyle(dt) {

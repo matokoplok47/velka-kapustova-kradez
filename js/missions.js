@@ -20,15 +20,22 @@ class Run {
   *ask(w, t, o) { G.dialog = { w, t, n: 0 }; G.talk(t, w); G.choice = { o: o.map(q => q[0]), sel: -1 }; document.exitPointerLock?.(); while (G.choice.sel < 0) yield; const i = G.choice.sel; G.choice = null; G.dialog = null; if (o[i][1]) G.kar(o[i][1]); G.relock(); return i; }
   add(e) { this.ents.push(e); return e; }
   actor(o) { return this.add(new Actor({ important: true, ...o })); }
-  veh(t, x, z, h, o) { return this.add(new Vehicle(t, x, z, h, o)); }
+  veh(t, x, z, h, o) { const v = this.add(new Vehicle(t, x, z, h, o)); v.mis = this; return v; }
+  // kontrolný bod: poloha, auto, čas a život pri každom novom kroku misie
+  zapis(dt) {
+    const P = G.player; if (this.d.job || G.dialog || G.choice || !this.obj || G.hp < 25 || P.down > 0 || G.dead?.()) return; const k = this.obj.replace(/\d+/g, ''), b = this.bod; this.bt = (this.bt || 0) + dt; if (b && b.k == k && !(b.o != this.obj && this.bt > 20 && G.hp > 55)) return; if (P.veh && (!P.veh.ground || P.veh.hp < P.veh.T.hp * .3)) return; if (!b || b.k != k) this.pokus = 0; this.bt = 0;
+    const v = P.veh; this.bod = { k, o: this.obj, x: P.x, y: P.y, z: P.z, h: P.h, room: G.room?.id || null, t: this.timer, v, vx: v?.x, vz: v?.z, vh: v?.h };
+  }
+  spat() { const b = this.bod; if (!b) return false; this.pokus = (this.pokus || 0) + 1; if (this.timer != null || b.t != null) this.timer = b.t == null ? this.timer : Math.max(b.t, 45); G.navrat(b); return true; }
   *say(L) { for (const [w, t] of L) { G.dialog = { w, t, n: 0 }; G.talk(t, w); let s = 0; G.adv = false; while (s < 2.4 + t.length * .055 && !(G.adv && s > .2)) { s += yield; } G.adv = false; } G.dialog = null; }
-  *go(x, z, r, txt, need) { this.obj = txt; this.marks = [{ x, z }]; while (dist2(G.player, { x, z }) > r || (need && !need())) yield; this.marks = []; sfx('pick'); }
-  *collect(k, pts, txt, o = {}) { let n = 0; const t = pts.length, L = pts.map(([x, z]) => this.add(G.spawnPick(k, x, z, { keep: true, beam: true, high: o.high, onTake: () => { n++; o.each && o.each(n); }, noInv: o.noInv }))); while (n < t) { this.obj = `${txt} (${n}/${t})`; this.marks = L.filter(q => q.alive); yield; } this.marks = []; }
-  *race(pts, txt, need) { for (let i = 0; i < pts.length; i++) { this.marks = [{ x: pts[i][0], z: pts[i][1] }]; for (; ;) { const ok = !need || need(); this.obj = ok ? `${txt} (${i}/${pts.length})` : 'Nasadni späť!'; if (ok && dist2(G.player, this.marks[0]) < 7) break; yield; } sfx('pick'); puff(G.player.x, G.player.y + 1, G.player.z, 8, 0xffe14a, 3, .5); } this.marks = []; }
-  *until(f, txt) { while (!f()) { this.obj = typeof txt == 'function' ? txt() : txt; yield; } }
+  sk() { if (!this.skip) return false; this.skip = 0; this.pol = 1; return true; }
+  *go(x, z, r, txt, need) { this.obj = txt; this.marks = [{ x, z }]; while (dist2(G.player, { x, z }) > r || (need && !need())) { if (this.sk()) { G.presun?.(x, z); break; } yield; } this.marks = []; sfx('pick'); }
+  *collect(k, pts, txt, o = {}) { let n = 0; const t = pts.length, L = pts.map(([x, z]) => this.add(G.spawnPick(k, x, z, { keep: true, beam: true, high: o.high, onTake: () => { n++; o.each && o.each(n); }, noInv: o.noInv }))); while (n < t) { if (this.sk()) { L.forEach(q => q.alive && q.remove?.()); break; } this.obj = `${txt} (${n}/${t})`; this.marks = L.filter(q => q.alive); yield; } this.marks = []; }
+  *race(pts, txt, need) { for (let i = 0; i < pts.length; i++) { if (this.sk()) break; this.marks = [{ x: pts[i][0], z: pts[i][1] }]; for (; ;) { const ok = !need || need(); this.obj = ok ? `${txt} (${i}/${pts.length})` : 'Nasadni späť!'; if ((ok && dist2(G.player, this.marks[0]) < 7) || this.skip) break; yield; } sfx('pick'); puff(G.player.x, G.player.y + 1, G.player.z, 8, 0xffe14a, 3, .5); } this.marks = []; }
+  *until(f, txt) { while (!f() && !this.sk()) { this.obj = typeof txt == 'function' ? txt() : txt; yield; } }
   *wait(s) { while (s > 0) s -= yield; }
   fail(m) { throw { fail: m }; }
-  step(dt) { if (this.timer != null) { this.timer -= dt; if (this.timer <= 0) return { fail: this.d.late || 'Nestihol si to. Klasika.' }; } try { const r = this.it.next(dt); return r.done ? { ok: true } : null; } catch (e) { if (e.fail) return e; throw e; } }
+  step(dt) { if (this.timer != null) { this.timer -= dt; if (this.timer <= 0) { if (this.bod && !this.d.job && G.run == this) { G.big('EŠTE RAZ OD BODU', this.d.late || 'Nestihol si to. Klasika.', 4, 'bad'); sfx('fail'); this.spat(); return null; } return { fail: this.d.late || 'Nestihol si to. Klasika.' }; } } try { const r = this.it.next(dt); return r.done ? { ok: true } : null; } catch (e) { if (e.fail) return e; throw e; } }
   end() { if (this.ents.includes(G.player.veh)) G.api.act.veh(); this.ents.forEach(e => e.alive !== false && e.remove && e.remove()); G.dialog = null; G.choice = null; }
 }
 
@@ -130,10 +137,14 @@ export const runJob = d => { if (!G.run) G.run = new Run(d); };
 export const openMissions = () => MISSIONS.filter(m => !G.done[m.id] && (m.need || []).every(q => G.done[q]) && (!m.if || m.if()));
 export function startMission(m) { if (G.run) return; G.predMisiou?.(m); if (G.ev) stopEvent(); G.run = new Run(m); G.big(m.n, 'nová misia', 2.6); sfx('pick'); }
 const stopEvent = m => { if (G.ev) { G.ev.end(); G.ev = null; G.evT = rr(70, 130); if (m) G.toast(m); } };
+G.znova = (m, why) => { if (m.job || !MISSIONS.some(q => q.id == m.id) || G.menu || G.dead?.()) return; G.menuUI('Misia v kýbli', [{ n: 'Skúsiť znova', d: why || m.n, f: () => { G.menuUI(null); startMission(m); } }, { n: 'Nechať tak', d: 'počká ťa u toho, kto ju zadal', f: () => G.menuUI(null) }]); };
+// späť na bod a preskočenie zaseknutého kroku
+export const naBod = () => { const r = G.run; if (!r || r.d.job) { G.toast('Žiadna misia nebeží.'); return false; } if (!r.bod) { const m = r.d; abortMission('Od začiatku.'); startMission(m); return true; } r.spat(); G.toast(r.pokus > 1 ? 'Späť na bod. Ak sa to zaseklo, v pauze je „Preskočiť krok“.' : 'Späť na posledný bod'); return true; };
+export const preskoc = () => { const r = G.run; if (!r || r.d.job) return G.toast('Žiadna misia nebeží.'); r.skip = 1; r.preT = 1.2; };
 export function abortMission(why) { if (G.run) { const r = G.run; r.end(); G.run = null; G.cook = null; G.lock = false; G.boss = null; G.blackout = false; G.big('MISIA V KÝBLI', why, 4, 'bad'); sfx('fail'); } stopEvent(); }
 G.evT = 55;
 export function stepMissions(dt) {
-  if (G.run) { const m = G.run.d, r = G.run.step(dt); if (r?.fail) { abortMission(r.fail); } else if (r?.ok) { G.run.end(); G.run = null; if (!m.job) { G.done[m.id] = 1; G.log?.('misia', undefined, undefined, m.n); G.xp?.('vyr', 4); G.money(m.cash); G.big(m.replay ? 'EŠTE RAZ A LEPŠIE' : 'MISIA SPLNENÁ', `+${m.cash} €  ·  rešpekt v krčme stúpa`, 4.5); sfx('win'); G.save(); } } }
+  if (G.run) { const R0 = G.run, m = R0.d; R0.zapis(dt); if (R0.skip && (R0.preT -= dt) < 0) { R0.skip = 0; G.toast('Tento krok sa preskočiť nedá. Skús „Späť na bod“, alebo misiu odznova.'); } const r = R0.step(dt), pol = R0.pol; if (r?.fail) { abortMission(r.fail); setTimeout(() => !G.run && !G.shop && G.znova(m, r.fail), 2600); } else if (r?.ok) { G.run.end(); G.run = null; if (!m.job) { G.done[m.id] = 1; G.log?.('misia', undefined, undefined, m.n); G.xp?.('vyr', 4); const cash = pol ? Math.round(m.cash / 2) : m.cash; G.money(cash); G.big(m.replay ? 'EŠTE RAZ A LEPŠIE' : 'MISIA SPLNENÁ', `+${cash} €${pol ? ' (preskočený krok)' : ''}  ·  rešpekt v krčme stúpa`, 4.5); sfx('win'); G.save(); } } }
   else if (!G.ev && G.wanted < 1 && !G.room) { G.evT -= dt; if (G.evT < 0) { let e; const L = EVENTS.filter(e => e.id != G.lastEv && (e.any || e.id == 'zemiaky' || (dist2(G.player, { x: at('cen')[0], z: at('cen')[1] }) < 330))); e = pick(L); triggerEvent(e); } }
   if (G.ev) { const e = G.ev.d, r = G.ev.step(dt); if (r?.fail) stopEvent(`${e.n}: nestihol si.`); else if (r?.ok) { stopEvent(); G.money(e.cash); G.kar(3, true); G.toast(`${e.n}: vybavené, +${e.cash} €`); sfx('win'); } }
 }

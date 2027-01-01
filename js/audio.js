@@ -1,7 +1,7 @@
 // Všetok zvuk je syntetický: efekty, motory a tri rádiá s vlastnými melódiami
 import { G, RNG, clamp, rr, R } from './core.js';
 let A, out, sfxG, musG, radG, eng, nb; const N = m => 440 * 2 ** ((m - 69) / 12);
-export const STATIONS = ['Rádio Kysuce', 'Rádio Heligón', 'Kapustný Techno', 'Smutný Vrchár', 'Vypnuté']; G.station = 0;
+export const STATIONS = ['Rádio Kysuce', 'Rádio Heligón', 'Kapustný Techno', 'Smutný Vrchár', 'Rádio Oščadnica', 'Čadca Beat', 'Vypnuté']; G.station = 0;
 export function initAudio() {
   if (A) return A.resume(); try { A = new (self.AudioContext || self.webkitAudioContext)(); } catch { return; }
   out = A.createDynamicsCompressor(); const m = G.master = A.createGain(); m.gain.value = G.muted ? 0 : .7; m.connect(out); out.connect(A.destination); sfxG = A.createGain(); sfxG.connect(m); musG = A.createGain(); musG.gain.value = 0; musG.connect(m); radG = A.createGain(); radG.connect(m);
@@ -35,7 +35,7 @@ const SG = [song(7), song(41), song(99)]; let step = 0, next = 0; G.beat = 0;
 export function stepAudio(dt, veh) {
   if (!A) return; rate(G.paused && !G.menu || document.hidden ? 0 : 1); const T = A.currentTime, v = veh; let sp = 0;
   if (v && !v.rig && !v.T.quiet) { sp = Math.abs(v.sp); const tr = v.type == 'traktor', b = v.type == 'babeta', f = tr ? 26 + sp * 3.2 : b ? 90 + sp * 13 : 42 + (sp * 9 % 75) + sp * 1.6; eng.o.frequency.setTargetAtTime(f, T, .06); eng.o2.frequency.setTargetAtTime(f / 2, T, .06); eng.f.frequency.setTargetAtTime(tr ? 260 : 420 + sp * 26, T, .1); eng.g.gain.setTargetAtTime(tr ? .28 : .13, T, .1); } else eng.g.gain.setTargetAtTime(0, T, .1);
-  const play = G.heligon ? 0 : G.party ? 0 : v && G.station < 4 || G.homeRadio ? (G.rec || (!G.radS && !G.radNow?.()?.ok) ? -1 : G.radioSong || 0) : G.menu ? 0 : -1; musG.gain.setTargetAtTime(play < 0 ? 0 : G.heligon || G.party ? .85 : G.duck || (G.radS && (!G.station || G.homeRadio)) ? .06 : .5, T, .15); if (play < 0) { next = 0; return; }
+  const play = G.heligon ? 0 : G.party ? 0 : v && G.station < 6 || G.homeRadio ? (G.rec || (!G.radS && !G.radNow?.()?.ok) ? -1 : G.radioSong || 0) : G.menu ? 0 : -1; musG.gain.setTargetAtTime(play < 0 ? 0 : G.heligon || G.party ? .85 : G.duck || (G.radS && (!G.station || G.homeRadio)) ? .06 : .5, T, .15); if (play < 0) { next = 0; return; }
   if (!next || next < T - .5) next = T + .05; const m = SG[play], spd = [.215, .115, .34][play];
   while (next < T + .15) {
     const at = next, o = { at, out: musG };

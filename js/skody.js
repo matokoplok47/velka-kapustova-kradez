@@ -31,13 +31,15 @@ function patchMesh(s) {
 }
 const pile = s => mesh(Array.from({ length: 8 }, (_, i) => p(i % 3 ? 'box' : 'ico', pick(['#a5522f', '#c9c1ae', '#8f4427', '#d8d0bd']), [rr(.15, .45), rr(.12, .3), rr(.15, .4)], [rr(-s, s), .1, rr(0, s * .8)], { r: [rr(-.4, .4), rr(0, 3), rr(-.4, .4)] })));
 function addPatch(q, save = true) { const g = new THREE.Group(), m = patchMesh(q.s); m.castShadow = false; g.add(m); g.position.set(q.x, q.y, q.z); g.rotation.y = q.ry; const h = hAt(q.x, q.z); if (q.y - h < 7) { const r = pile(q.s); r.position.y = h - q.y; g.add(r); } G.scene.add(g); q.g = g; PATCH.push(q); if (PATCH.length > MAXP) drop(PATCH[0]); if (save) sync(); }
+// záplata musí celá sedieť na múre: hľadá najväčšiu veľkosť, pri ktorej je múr pod stredom aj pod okrajmi
+const sedi = q => { const nx = Math.sin(q.ry), nz = Math.cos(q.ry), L = (G.chunks || []).filter(c => Math.abs(c.x - q.x) < 62 && Math.abs(c.z - q.z) < 62).map(c => c.m), ok = (u, v) => { o3.set(q.x + nz * u + nx * .9, q.y + v, q.z - nx * u + nz * .9); d3.set(-nx, 0, -nz); ray.set(o3, d3); ray.far = 1.35; const h = ray.intersectObjects(L, false)[0]; return h && Math.abs(h.face.normal.y) < .5; }; if (!ok(0, 0)) return 0; for (let s = q.s; s > .28; s *= .72) { const a = s * .72; if (ok(a, 0) && ok(-a, 0) && ok(0, a * .8) && ok(0, -a * .8)) return s; } return 0; };
 const drop = q => { G.scene.remove(q.g); q.sc && G.scene.remove(q.sc); q.who?.remove?.(); const i = PATCH.indexOf(q); if (i >= 0) PATCH.splice(i, 1); }, sync = () => { X.dmg = PATCH.slice(-30).map(q => [q.x, q.y, q.z, q.ry, q.s, q.b].map(v => Math.round(v * 100) / 100)); };
 const gt = () => (X.day || 0) * 24 + (G.time || 0);
 G.damages = () => PATCH.length; G.repairAll = () => { while (PATCH.length) drop(PATCH[0]); sync(); };
 export function wall(c, x, y, z, nx, nz, pow) { // náraz do steny; pow 1..30
   if (!isWall(c)) return false; const s = clamp(.25 + pow * .055, .3, 1.9), old = PATCH.find(q => Math.hypot(q.x - x, q.z - z) < q.s * .8 + .3 && Math.abs(q.y - y) < 1.2 + q.s); puff(x + nx * .3, y, z + nz * .3, 6 + pow * .6 | 0, 0xcfc4ae, 2.5, 1.2);
   for (let i = 0; i < Math.min(8, pow / 3 | 0); i++) addDyn(new THREE.Mesh(build([p('box', pick(['#a5522f', '#cfc7b4', '#8f4427']), [.3, .16, .18], [0, 0, 0])]), MAT), [.15, .08, .09], { x: x + nx * .6, y, z: z + nz * .6 }, null, { x: nx * rr(2, 6) + rr(-2, 2), y: rr(1, 5), z: nz * rr(2, 6) + rr(-2, 2) }, { life: rr(12, 20), mass: 2 });
-  if (old) { if (old.s < 1.9) { const n = { ...old, s: Math.min(1.9, old.s + s * .35), b: gt() }; drop(old); addPatch(n); } } else { const q = surface(x, y, z, nx, nz); if (!q) return true; q.s = s; q.b = gt(); addPatch(q); }
+  if (old) { if (old.s < 1.9) { const n = { ...old, s: Math.min(1.9, old.s + s * .35), b: gt() }; n.s = Math.max(old.s, sedi(n)); drop(old); addPatch(n); } } else { const q = surface(x, y, z, nx, nz); if (!q) return true; q.s = s; q.b = gt(); q.s = sedi(q); if (q.s) addPatch(q); }
   sfx(pow > 14 ? 'crash' : 'chop', x, z); if (pow > 6) { G.log?.('stena', x, z); scare(x, z, 24); } if (pow > 5) emit('crime', { w: clamp(pow * .02, .1, .5) }); return true;
 }
 const REA = ['Ježišmária, moja fasáda!', 'Práve sme maľovali!', 'Volám starostovi!', 'Toto poisťovňa neuzná.', 'Točím to na mobil!', 'V Žiline by sa toto nestalo.', 'Kto to zaplatí? No kto?!'];
@@ -49,4 +51,4 @@ const les = (h) => mesh([...[-1.7, 1.7].flatMap(x => [.35, 1.35].map(z => p('box
 let rt = 0; export function stepSkody(dt) {
   if ((rt -= dt) > 0) return; rt = 2; const P = G.player, now = gt(); let ch = 0; for (const q of [...PATCH]) { const age = now - q.b, pd = Math.hypot(q.x - P.x, q.z - P.z), far = G.room || pd > 34 || (pd > 9 && ((q.x - P.x) * Math.sin(G.cam.yaw) + (q.z - P.z) * Math.cos(G.cam.yaw)) / pd < -.2); if (age > 1.5 && !q.sc && far) { const h = hAt(q.x, q.z), m = les(clamp(q.y - h + 1.6, 2.4, 7)); m.position.set(q.x, h, q.z); m.rotation.y = q.ry; G.scene.add(m); q.sc = m; const nx = Math.sin(q.ry), nz = Math.cos(q.ry); G.mkWorker?.(q, q.x + nx * 2.2, q.z + nz * 2.2, q.ry + PI); } if (q.sc && age > 5.5 && (far || pd > 3)) { puff(q.x, q.y, q.z, 14, 0xe8e0cc, 2.5, 1); if (pd < 40) q.who?.say?.('Hotovo. Do zajtra to zase zbúraš.', 3); drop(q); ch = 1; } } if (ch) sync();
 }
-export function initSkody() { for (const q of X.dmg.splice(0)) addPatch({ x: q[0], y: q[1], z: q[2], ry: q[3], s: q[4], b: q[5] }, false); sync(); }
+export function initSkody() { for (const q of X.dmg.splice(0)) { const n = { x: q[0], y: q[1], z: q[2], ry: q[3], s: q[4], b: q[5] }; n.s = sedi(n); if (n.s) addPatch(n, false); } sync(); }
