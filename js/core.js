@@ -179,6 +179,11 @@ export function collide(o, r, h, onHit) {
 
 /* ---------- Tuhé telesá (cannon-es): kmene, trosky, kapusty ---------- */
 export const phys = new CANNON.World({ gravity: new CANNON.Vec3(0, -15, 0) });
+// do fyziky patria len budovy v okolí hráča; zvyšok mapy by ju len brzdil
+let STAT = null, ox = 1e9, oz = 1e9; export function okolie() {
+  const P = G.player; if (!STAT) { STAT = phys.bodies.filter(b => b.mass == 0 && b.shapes[0]?.type != CANNON.Shape.types.HEIGHTFIELD && b.shapes[0]?.type != CANNON.Shape.types.PLANE).map(b => ({ b, v: true })); ox = 1e9; }
+  if (Math.hypot(P.x - ox, P.z - oz) < 30) return; ox = P.x; oz = P.z; for (const s of STAT) { const v = Math.hypot(s.b.position.x - ox, s.b.position.z - oz) < 110; if (v != s.v) { s.v = v; v ? phys.addBody(s.b) : phys.removeBody(s.b); } }
+}
 phys.broadphase = new CANNON.SAPBroadphase(phys); phys.allowSleep = true; phys.solver.iterations = 6; phys.defaultContactMaterial.friction = .5; phys.defaultContactMaterial.restitution = .15;
 export const GRP = { G: 1, SMALL: 2, KIN: 4, BIG: 8 };
 export function addDyn(obj, half, pos, quat, vel, o = {}) {
@@ -190,7 +195,7 @@ export function addDyn(obj, half, pos, quat, vel, o = {}) {
   return d;
 }
 export function stepDyn(dt) {
-  if (G.dyn.length) phys.step(1 / 60, dt, 3);
+  if (G.dyn.length) { okolie(); phys.step(1 / 60, dt, 3); }
   for (let i = G.dyn.length - 1; i >= 0; i--) {
     const d = G.dyn[i]; d.life -= dt; d.upd && d.upd(d, dt);
     d.obj.position.copy(d.body.position); d.obj.quaternion.copy(d.body.quaternion); if (d.off) d.obj.translateY(-d.off);
