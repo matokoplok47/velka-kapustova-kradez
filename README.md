@@ -116,6 +116,8 @@ Vypnúť sa to dá v Ovládaní.
 | `js/policia.js` | svedkovia, hlásenia, pátranie a útek |
 | `js/podniky.js` | čerpacie stanice, Pohoda Burger, AGROŽEL, jazda na zvieratách |
 | `js/mobil.js` | mobil hráča: volanie a 112, Kysbuk, robota, galéria, poznámky, úspechy, tapety |
+| `js/texty.js` | zásoba príspevkov a reakcií na Kysbook |
+| `js/reely.js` | reelska: vlogy, reakcie, správy, ankety a zábery z hry |
 | `js/siet.js` | príspevky, reakcie na činy, zľavy a kreslené reelska |
 | `js/eventy.js` | eventy, na ktoré sa dá prísť alebo ich pokaziť |
 | `js/brigady.js` | donáška jedla, šofér a zavolané autá (taxík, sanitka) |

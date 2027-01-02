@@ -209,8 +209,12 @@ function sky() {
 
 /* ---- budovy ---- */
 const statics = []; // diely po blokoch
+// pod každý veľký diel budovy, čo by na svahu visel vo vzduchu, príde múrik až po zem
+const PODM = []; G.podmury = PODM;
+function podmur(parts, x, y, z, ry) { const c = Math.cos(ry), s = Math.sin(ry), L = []; for (const q of parts) { if (q.d.length < 3 || q.d[0] < 1.8 || q.d[2] < 1.8 || q.d[1] < 1.6 || q.r[0] || q.r[2] || !/box|cyl/.test(q.s)) continue; const dno = q.o[1] - q.d[1] / 2; if (dno > 1.1 || dno < -3) continue; const C = Math.cos(q.r[1]), S = Math.sin(q.r[1]); let m = 1e9; for (const u of [-.5, 0, .5]) for (const v of [-.5, 0, .5]) { const a = u * q.d[0], b = v * q.d[2], X = q.o[0] + a * C + b * S, Z = q.o[2] - a * S + b * C; m = Math.min(m, hAt(x + X * c + Z * s, z - X * s + Z * c)); } const g = y + dno - m; if (g < .12 || g > 14) continue; PODM.push([x | 0, z | 0, +g.toFixed(1)]); L.push(p('box', '#8b8578', [q.d[0] - .04, g + .7, q.d[2] - .04], [q.o[0], dno + .1 - (g + .7) / 2, q.o[2]], { r: [0, q.r[1], 0] })); } return L.length ? [...parts, ...L] : parts; }
 function solid(parts, x, z, ry, hx, hz, h, y = hAt(x, z), o = {}) { if (hx > .5 && hz > .5 && parts.length > 2) { const [X, Z] = obrys(parts); if (X > .4 && Z > .4) { hx = Math.min(hx, X + .05); hz = Math.min(hz, Z + .05); } }
   let ym = y; if (hx > 2 && hz > 2 && x < 1400 && !o.noPhys) { const c = Math.cos(ry), s = Math.sin(ry); for (const u of [-hx, 0, hx]) for (const v of [-hz, 0, hz]) ym = Math.min(ym, hAt(x + u * c + v * s, z - u * s + v * c)); if (y - ym > .3 && y - ym < 9) parts = [...parts, p('box', '#8b8578', [hx * 2 + .1, y - ym + .7, hz * 2 + .1], [0, (ym - y - .5) / 2 + .1, 0])]; } // podmurovka na svahu, nech dom nevisí vo vzduchu
+  if (x < 1400) parts = podmur(parts, x, y, z, ry);
   const chunk = `${Math.floor(x / 100)},${Math.floor(z / 100)}`; (statics[chunk] ||= []).push(...place(tidy(parts), x, y, z, ry));
   if (hx) { addCol({ x, z, hx, hz, ry, y0: ym - 3, y1: y + h, noTop: o.noTop }); if (!o.noPhys) { const b = new CANNON.Body({ mass: 0, shape: new CANNON.Box(new CANNON.Vec3(hx, h / 2, hz)), collisionFilterGroup: GRP.G, collisionFilterMask: -1 }); b.position.set(x, y + h / 2, z); b.quaternion.setFromEuler(0, ry, 0); phys.addBody(b); } G.mapBoxes.push({ x, z, hx, hz, ry, c: o.c || '#d9c7a0' }); } return y;
 }
@@ -349,7 +353,7 @@ function buildings() {
   let x, z, a, y, k = 0;
   krasnoMesto();
   // OSADA – drevenice sa dajú zbúrať
-  [[-14, -12, .6], [-10, 14, 1.9], [14, 16, 3.0], [12, -16, -.3]].map(q => [...AT('osada', q[0], q[1]), q[2]]).forEach(([X, Z, r], i) => D(drevenica(['#4d3a2c', '#5c4632', '#3f3329', '#57402e'][i]), X, Z, r, { hp: 160, tough: 13, hx: 4.4, hz: 3.4, h: 5, name: 'drevenica' }));
+  [[-14, -12, .6], [-10, 14, 1.9], [14, 16, 3.0], [12, -16, -.3]].map(q => { const [x, z] = AT('osada', q[0], q[1]), sk = (x, z) => { const L = [[4, 3], [-4, 3], [4, -3], [-4, -3]].map(o => hAt(x + o[0], z + o[1])); return Math.max(...L) - Math.min(...L); }; let b = [x, z], bs = sk(x, z); for (let k = 1; k < 60 && bs > 2; k++) { const X = x + Math.cos(k * 2.4) * k * .4, Z = z + Math.sin(k * 2.4) * k * .4, s = sk(X, Z) + k * .03; if (s < bs) { bs = s; b = [X, Z]; } } return [...b, q[2]]; }).forEach(([X, Z, r], i) => D(drevenica(['#4d3a2c', '#5c4632', '#3f3329', '#57402e'][i]), X, Z, r, { hp: 160, tough: 13, hx: 4.4, hz: 3.4, h: 5, name: 'drevenica' }));
   // FARMA
   [x, z] = PLACES.farma; D(stodola(11, 5, 16), x + 14, z - 6, 0, { hp: 200, tough: 14, hx: 5.6, hz: 8.1, h: 6, name: 'stodola' }); D(drevenica(), x - 18, z - 12, PI / 2, { hp: 160, tough: 13, hx: 4.4, hz: 3.4, h: 5, name: 'drevenica' }); D(stodola(5, 2.6, 4), x - 14, z + 12, PI, { hp: 60, tough: 7, hx: 2.6, hz: 2.1, h: 3, name: 'kurín' });
   for (let i = 0; i < 5; i++) { plotAt(x - 4 + i * 4, z + 21, 0); plotAt(x - 6, z + 5 + i * 3.8, PI / 2); if (i != 2) plotAt(x + 14, z + 6 + i * 3.8, PI / 2); }
@@ -466,7 +470,7 @@ function towns() {
 }
 export const plotTo = (x, z, ry) => plotAt(x, z, ry);
 G.kadi = (x, z) => D(kadibudka(), x, z, 0, { hp: 15, tough: 3, hx: .7, hz: .7, h: 2.2, name: 'kadibudka' });
-const D = (parts, x, z, ry, o) => { const d = addDestr(parts, x, hAt(x, z), z, ry, o); if (o.hx > 2) G.mapBoxes.push({ x, z, hx: o.hx, hz: o.hz, ry, c: '#8a5a35', d }); return d; };
+const D = (parts, x, z, ry, o) => { if (o.hx > 2 && x < 1400) parts = podmur(parts, x, hAt(x, z), z, ry); const d = addDestr(parts, x, hAt(x, z), z, ry, o); if (o.hx > 2) G.mapBoxes.push({ x, z, hx: o.hx, hz: o.hz, ry, c: '#8a5a35', d }); return d; };
 const plotAt = (x, z, ry, c) => D(plot(c), x, z, ry, { hp: 10, tough: 2.5, hx: 2, hz: .12, h: 1.3, name: 'plot' });
 const lampAt = (x, z, ry) => ([x, z] = mimo(x, z, .5), 0) || D(lampa(), x, z, ry, { hp: 40, tough: 7, hx: .15, hz: .15, h: 6, name: 'lampa' });
 

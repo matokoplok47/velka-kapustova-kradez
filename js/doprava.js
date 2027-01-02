@@ -24,7 +24,7 @@ export function stepJam(dt) {
   for (let i = L.length - 1; i >= 0; i--) { const v = L[i]; if (!v.alive || v.ai != jamAI || v.z > 2615 || v.z < -HZ + 30 || Math.abs(v.z - P.z) > 190 || Math.abs(v.x - P.x) > 195) { L.splice(i, 1); if (v.alive && v.ai == jamAI) v.remove(); } }
   if (G.room || Math.abs(P.x - mainX(P.z)) > 165) return; if (!said && jamOn() && Math.abs(P.x - mainX(P.z)) < 40) { said = 1; G.toast('Kolóna na I/11 kvôli D3. Choď cez trávu.'); }
   const max = Math.round((G.touch ? 16 : 26) * D) - (rad.length > 4 && G.touch ? 4 : 0), hl = G.time < 12 ? 1 : -1; // ráno do Žiliny, večer domov
-  for (let n = 0, k = 0; n < (pre ? 60 : 6) && L.length < max && k < (pre ? 30 : 1); n++) { const d = R() < .66 ? hl : -hl, z = P.z + (R() < .5 ? 1 : -1) * rr(pre ? 30 : 75, 172); if (z > 2590 || z < -HZ + 44) continue; const [x, Z, h] = slot(z, d); if (!skryte(x, Z, pre) || !volne(x, Z)) continue; const v = new Vehicle(G.autoMix(), x, Z, h); v.dir = d; v.tmp = rr(.88, 1.12); v.ai = jamAI; v.jam = 1; if (D < .74) { v.vx = Math.sin(h) * 5; v.vz = Math.cos(h) * 5; v.sp = 5; } if (!G.touch || L.length < 6) v.putDriver(sofer()); L.push(v); k++; }
+  for (let n = 0, k = 0; n < (pre ? 60 : 6) && L.length < max && k < (pre ? 30 : 1); n++) { const d = R() < .66 ? hl : -hl, z = P.z + (R() < .5 ? 1 : -1) * rr(pre ? 30 : 75, 172); if (z > 2590 || z < -HZ + 44) continue; const [x, Z, h] = slot(z, d); if (!skryte(x, Z, pre) || !volne(x, Z)) continue; const v = new Vehicle(G.autoMix(), x, Z, h); v.dir = d; v.tmp = rr(.88, 1.12); v.ai = jamAI; v.jam = 1; if (D < .74) { v.vx = Math.sin(h) * 5; v.vz = Math.cos(h) * 5; v.sp = 5; } v.putDriver(sofer()); L.push(v); k++; }
 }
 
 /* ---------- semafor na moste cez Bystricu (cesta z Krásna do Čadce) ---------- */

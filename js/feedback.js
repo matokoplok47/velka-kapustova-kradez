@@ -3,7 +3,7 @@ import { G, U } from './core.js';
 import { big } from './screen.js';
 import { cur, STYLES } from './styles.js';
 const $ = i => document.getElementById(i), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
-export const VERSION = '3.1', REPO = 'matokoplok47/velka-kapustova-kradez';
+export const VERSION = '3.2', REPO = 'matokoplok47/velka-kapustova-kradez';
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { } };
 
 /* ---------- nastavenia ---------- */
