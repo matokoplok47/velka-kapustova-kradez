@@ -116,6 +116,9 @@ Vypnúť sa to dá v Ovládaní.
 | `js/policia.js` | svedkovia, hlásenia, pátranie a útek |
 | `js/podniky.js` | čerpacie stanice, Pohoda Burger, AGROŽEL, jazda na zvieratách |
 | `js/mobil.js` | mobil hráča: volanie a 112, Kysbuk, robota, galéria, poznámky, úspechy, tapety |
+| `js/politika.js` | vymyslení politici, ankety, skupiny a diskusie |
+| `js/komentare.js` | komentáre k veci podľa témy, na claude.ai ich píše Claude |
+| `js/dabing.js` | dĺžky nahrávok reelsiek (radio/x*.mp3) |
 | `js/texty.js` | zásoba príspevkov a reakcií na Kysbook |
 | `js/reely.js` | reelska: vlogy, reakcie, správy, ankety a zábery z hry |
 | `js/siet.js` | príspevky, reakcie na činy, zľavy a kreslené reelska |

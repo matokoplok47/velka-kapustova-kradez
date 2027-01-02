@@ -13,6 +13,8 @@ export function initAudio() {
 const zive = new Set(); let rych = 1; const rate = v => { if (v != rych) { rych = v; zive.forEach(s => s.playbackRate.value = v); } }; document.addEventListener('visibilitychange', () => document.hidden && rate(0));
 export const nahraj = async url => { if (!A) throw 0; const r = await fetch(url); if (!r.ok) throw 0; const b = await r.arrayBuffer(); return new Promise((o, e) => { const q = A.decodeAudioData(b, o, e); q?.catch?.(e); }); };
 export const hlasitost = v => { if (radG) radG.gain.setTargetAtTime(v, A.currentTime, .12); };
+// zvuk mimo rádia (dabing v mobile)
+export function prehraj(buf, vol = 1) { const s = A.createBufferSource(), g = A.createGain(); s.buffer = buf; g.gain.value = vol; s.connect(g); g.connect(G.master); s.start(); return () => { try { g.gain.setTargetAtTime(0, A.currentTime, .03); s.stop(A.currentTime + .15); } catch { } }; }
 export function hraj(buf, od = 0, vol = 1) { const s = A.createBufferSource(), g = A.createGain(), o = { koniec: 0, stop() { zive.delete(s); s.onended = null; try { g.gain.setTargetAtTime(0, A.currentTime, .04); s.stop(A.currentTime + .2); } catch { } } }; s.buffer = buf; s.playbackRate.value = rych; g.gain.value = vol; s.connect(g); g.connect(radG); s.onended = () => { o.koniec = 1; zive.delete(s); }; s.start(0, Math.min(od, buf.duration - .1)); zive.add(s); return o; }
 let rainG; export const rainSound = v => { if (rainG) rainG.gain.setTargetAtTime(v * .11, A.currentTime, .5); };
 export const mute = v => { G.muted = v; if (G.master) G.master.gain.value = v ? 0 : .7; };
