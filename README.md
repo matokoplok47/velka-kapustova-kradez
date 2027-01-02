@@ -115,6 +115,10 @@ Vypnúť sa to dá v Ovládaní.
 | `js/mesto.js` | premávka v uliciach, skupinky ľudí podľa hodiny, nočná partia |
 | `js/policia.js` | svedkovia, hlásenia, pátranie a útek |
 | `js/podniky.js` | čerpacie stanice, Pohoda Burger, AGROŽEL, jazda na zvieratách |
+| `js/mobil.js` | mobil hráča: volanie a 112, Kysbuk, robota, galéria, poznámky, úspechy, tapety |
+| `js/siet.js` | príspevky, reakcie na činy, zľavy a kreslené reelska |
+| `js/eventy.js` | eventy, na ktoré sa dá prísť alebo ich pokaziť |
+| `js/brigady.js` | donáška jedla, šofér a zavolané autá (taxík, sanitka) |
 | `js/main.js` | slučka hry, hráč, kamera, ovládanie |
 | `js/ui.js`, `feedback.js`, `audio.js` | HUD, nastavenia, nápady, zvuk |
 
