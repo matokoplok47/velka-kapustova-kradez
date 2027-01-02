@@ -11,7 +11,8 @@ export function initAudio() {
 }
 /* nahrávky pre rádio: stiahnu sa až vtedy, keď prídu na rad */
 const zive = new Set(); let rych = 1; const rate = v => { if (v != rych) { rych = v; zive.forEach(s => s.playbackRate.value = v); } }; document.addEventListener('visibilitychange', () => document.hidden && rate(0));
-export const nahraj = async url => { if (!A) throw 0; const r = await fetch(url); if (!r.ok) throw 0; const b = await r.arrayBuffer(); return new Promise((o, e) => { const q = A.decodeAudioData(b, o, e); q?.catch?.(e); }); };
+export const nahraj = async url => { if (!A) throw 0; const r = await fetch(url); if (!r.ok) throw 0; return dekod(await r.arrayBuffer()); };
+export const dekod = b => { if (!A) throw 0; return new Promise((o, e) => { const q = A.decodeAudioData(b, o, e); q?.catch?.(e); }); };
 export const hlasitost = v => { if (radG) radG.gain.setTargetAtTime(v, A.currentTime, .12); };
 // zvuk mimo rádia (dabing v mobile)
 export function prehraj(buf, vol = 1) { const s = A.createBufferSource(), g = A.createGain(); s.buffer = buf; g.gain.value = vol; s.connect(g); g.connect(G.master); s.start(); return () => { try { g.gain.setTargetAtTime(0, A.currentTime, .03); s.stop(A.currentTime + .15); } catch { } }; }

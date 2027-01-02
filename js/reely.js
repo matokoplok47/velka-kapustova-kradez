@@ -2,7 +2,7 @@
 import { G, R, pick, on, rr } from './core.js';
 import { SCENY, LU, REEL } from './siet.js';
 import { POLIT } from './politika.js';
-import { sfx, talk, nahraj, prehraj } from './audio.js';
+import { sfx, talk, dekod, prehraj } from './audio.js';
 import { DAB } from './dabing.js';
 const PI = Math.PI;
 /* ---------- kreslenie v štvorci, aby sa tváre nenaťahovali ---------- */
@@ -77,7 +77,7 @@ let jz = 0; export const stepReely = dt => { const v = G.player.veh; if (v?.rig 
 let bal = [], vid = []; const KRIK = ['TO NEMYSLÍŠ VÁŽNE!', 'VOLAJTE KUBA!', 'JA MÁM IBA RÝBU!'], zive = () => { const L = []; if (G.wanted >= 1) L.push(dabuj(Sp('auto', 'Mimoriadna správa', 'Polícia hľadá muža v klobúku.', `Naposledy: ${G.placeName(G.player.x, G.player.z)}.`, 'Vraj vyzerá slušne. Až na valašku.'), 'hladaju')); if (G.wx == 'dazd' || G.wx == 'burka') L.push(V('hela', 'ulica', 'Prší, hlásim', 'Prší.', 'Hovorila som, že bude.', 'Bielizeň je vonku. Moja nie.')); if (G.time > 22 || G.time < 5) L.push(V('ogar', 'krcma', 'POV: nespíš', 'Prečo toto pozeráš?', 'Je noc.', 'Aj ja pozerám. Dobrú.')); L.forEach(q => q.T || dabuj(q, idR(q))); return L; };
 export function davka(n = 8) { const o = []; for (const k of KL.filter(k => !vid.includes(k))) { o.push(R() < .6 ? dabuj({ f: 'zaber', a: k.a, n: k.n, L: k.L, kl: k }, k.di) : R() < .5 ? (i => dabuj({ f: 'reakcia', a: 'ogar', z: 'cajka', n: 'Čajka reaguje na: ' + k.n, L: [k.L[0], KRIK[i]], kl: k }, 'kr' + i))(R() * 3 | 0) : dabuj({ ...Sp('auto', k.n, `Incident. Miesto: ${k.L[0]}`, 'Záber poslal divák.', 'Divák sa stále smeje.'), kl: k }, 'incident')); vid.push(k); if (o.length > 2) break; } if (KL.length && vid.length > 7) vid = vid.slice(-3); o.push(...zive().filter(() => R() < .6)); while (o.length < n) { if (!bal.length) bal = [...OBS, ...REEL.map(([a, s, n, z]) => ({ f: 'scena', a, s, n, z }))].sort(() => R() - .5); const q = { ...bal.pop() }; o.push(dabuj(q, idR(q)));  } o.forEach(q => { q.l ??= rr(20, 900) | 0; }); return o.sort(() => R() - .5); }
 /* ---------- prehrávač dabingu ---------- */
-const pam = {}; let hra = null, ziada = 0; const nacitaj = id => pam[id] ||= nahraj(`radio/${id}.mp3`).catch(() => { delete pam[id]; return null; });
+const pam = {}; let hra = null, ziada = 0; const bal6 = {}, balik = n => bal6[n] ||= fetch(`radio/dab${n}.mp3`).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }), nacitaj = id => pam[id] ||= balik(DAB[id][2]).then(b => dekod(b.slice(DAB[id][3], DAB[id][3] + DAB[id][4]))).catch(() => { delete bal6[DAB[id][2]]; delete pam[id]; return null; });
 export const ticho = () => { ziada++; hra?.(); hra = null; }; export const priprav = q => { if (q?.zv && G.set.dab !== 0) nacitaj(q.zv); };
-export async function spusti(q) { ticho(); if (!q.zv || G.muted || G.set.dab === 0) return false; const my = ziada, b = await Promise.race([nacitaj(q.zv), new Promise(r => setTimeout(() => r(null), 2500))]); if (my != ziada || !b) return false; hra = prehraj(b, 1.1); return true; }
+export async function spusti(q) { ticho(); if (!q.zv || G.muted || G.set.dab === 0) return false; const my = ziada, b = await Promise.race([nacitaj(q.zv), new Promise(r => setTimeout(() => r(null), 5000))]); if (my != ziada || !b) return false; hra = prehraj(b, 1.1); return true; }
 G.reelTest = () => ({ OBS, F, KL, TXT, KRIK, REEL, idR });
